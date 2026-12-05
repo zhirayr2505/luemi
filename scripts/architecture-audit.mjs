@@ -64,6 +64,8 @@ const registrationV2PreviewEntry="apps/web/src/registration/v2/preview-entry.tsx
 if(all.has(registrationV2PreviewEntry))qaRoots.push(registrationV2PreviewEntry);
 const registrationMotionQaEntry="apps/web/src/registration/v2/qa-entry.tsx";
 if(all.has(registrationMotionQaEntry))qaRoots.push(registrationMotionQaEntry);
+const daylightRegistrationQaEntry="apps/web/src/registration/daylight/qa-entry.tsx";
+if(all.has(daylightRegistrationQaEntry))qaRoots.push(daylightRegistrationQaEntry);
 const intentional={
  // This contract is intentionally offline until an audited AI provider and
  // biometric safeguards are ready. Its tests import it directly.

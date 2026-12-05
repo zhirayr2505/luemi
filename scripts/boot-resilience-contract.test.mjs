@@ -11,9 +11,9 @@ test("Telegram fullscreen bootstrap does not signal readiness before first paint
 });
 test("Telegram SDK is a first-party asset, not a network-critical CDN",()=>{
  const html=read("apps/web/index.html");
- assert.ok(html.includes('<meta name="theme-color" content="#151B25"'));
+ assert.ok(html.includes('<meta name="theme-color" content="#fffaf7"'));
  assert.ok(html.includes('id="luemi-boot"'));
- assert.ok(html.includes('wordmark_original_raster_alpha_W06.webp'));
+ assert.ok(html.includes('luemi-daylight-inverse.svg'));
  const sdkTag='<script src="/telegram-web-app.js"></script>';
  const fullscreenTag='<script src="/telegram-early-fullscreen.js"></script>';
  assert.ok(html.includes(sdkTag),"Telegram SDK is served from the first-party origin");

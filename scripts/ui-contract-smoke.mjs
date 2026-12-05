@@ -30,7 +30,7 @@ assertCheck("all routes use Telegram fullscreen with one brand safe-area offset"
  sharedHeader.includes("top:var(--brand-top);left:14px")&&
  !welcomeChrome.includes("top:calc(var(--top-safe) + 32px)")&&
  !sharedHeader.includes("top:calc(var(--top-safe) + 28px)"));
-assertCheck("Badoo Purple dark theme is the only application theme",app.includes('const activeTheme="dark"')&&!app.includes("changeTheme")&&!app.includes("themeButton"));
+assertCheck("Daylight is the default application theme",app.includes('const activeTheme="light"')&&!app.includes("changeTheme")&&!app.includes("themeButton"));
 assertCheck("keyboard preserves footer and uses one viewport model instead of double-compensating",app.includes("installViewportController")&&style.includes("height:var(--app-height")&&style.includes(".onboard-body{flex:1")&&!style.includes("[data-keyboard=open] .onboard-footer{display:none}")&&!style.includes("margin-bottom:var(--keyboard-overlay")&&style.includes("data-viewport-compact"));
 assertCheck("input focus glass uses subtle inset ring without clipping",style.includes("inset 0 0 0 1px")&&style.includes(".glass-control:focus"));
 assertCheck("city, radius, world and legacy country search scopes are backward-compatible",
@@ -87,8 +87,8 @@ assertCheck("branded publication curtain starts before private photo upload",
  journey.includes("luemi-publication-progress")&&
  journey.includes("onRetry")&&journey.includes("onBack"));
 assertCheck("first-entry hero headline and subtitle can appear while auth is preparing",
- app.includes('>Больше, чем знакомства</h1>')&&
- app.includes('className="intro-subtitle">Реальные люди. Настоящие эмоции.')&&
+ app.includes('Кто-то тебе близок.')&&
+ app.includes('Познакомься с теми, с кем есть о чём говорить.')&&
  app.includes('heroSceneReady&&introSequenceComplete')&&
  !app.includes('className="luemi-privacy-footer"'));
 assertCheck("cinematic hero, staged copy and touch feedback respect reduced motion",
@@ -155,7 +155,7 @@ assertCheck("about and interests exist only in the expanded drawer",feedCard.inc
 assertCheck("action buttons remain within each keyed card",feedCard.includes('className="moonstone-actions moonstone-actions-vivid"')&&discovery.includes("<FeedCard person={candidate}")&&discovery.includes('profiles.slice(feed.index,feed.index+2).map'));
 assertCheck("bookmark and special actions use real supported handlers, no retired control",!feedCard.includes("discovery-save-control")&&feedCard.includes('onAction("save")')&&feedCard.includes('performAction("special")'));
 assertCheck("responsive card motion uses ResizeObserver",feedCard.includes("ResizeObserver")&&feedCard.includes("travel.current"));
-assertCheck("single original LUEMI logo retained without removed global controls",header.includes("wordmark_original_raster_alpha_W06.webp")&&!header.includes("lh-tool-filter")&&!header.includes("lh-tool-saved"));
+assertCheck("Daylight logo is used without restoring retired global controls",header.includes("luemi-daylight.svg")&&!header.includes("lh-tool-filter")&&!header.includes("lh-tool-saved"));
 assertCheck("feed deck and Telegram back handling retained",discovery.includes("pendingCommit.current")&&discovery.includes("registerBack")&&discoveryCss.includes(".discovery-page"));
 assertCheck("premium profile opens the real PhotoViewer on the selected image",
  ownerProfile.includes("onPhotoOpen(heroPhoto.id,heroImage.current,")&&

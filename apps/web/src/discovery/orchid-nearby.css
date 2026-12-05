@@ -1,0 +1,42 @@
+/* Orchid / location tab. This map is decorative and never depicts user coordinates. */
+.nb-root.nb-orchid{background:#fffaf7;color:#332541}
+.nb-orchid .nb-scroll{padding:10px clamp(13px,4vw,25px) calc(105px + var(--bottom-safe,0px))}
+.nb-orchid-hero{position:relative;isolation:isolate;overflow:hidden;padding:15px 15px 12px;border:1px solid #ecddf2;border-radius:22px;background:linear-gradient(125deg,#f3e7fb,#faf0f0 92%)}
+.nb-orchid-map{position:absolute;z-index:-1;right:-15px;top:-7px;width:160px;height:120px;opacity:.73;pointer-events:none}
+.nb-orchid-kicker{display:flex;align-items:center;gap:6px;color:#754d91;letter-spacing:.11em;font-size:9px;font-weight:800}
+.nb-orchid-hero h2{margin:5px 0 4px;font-size:clamp(25px,7vw,34px);line-height:1.04;letter-spacing:-.055em;font-weight:800}
+.nb-orchid-hero p{margin:0 0 11px;max-width:205px;color:#604d6a;font-size:12px;line-height:1.42}
+.nb-orchid .nb-location{min-height:53px;padding:7px;gap:9px;border:1px solid #eadcf0;border-radius:15px;background:#fffcff;box-shadow:none;color:#332541}
+.nb-orchid .nb-location-icon{width:37px;height:37px;border:0;border-radius:10px;background:#f3e9f8;color:#7950a1}
+.nb-orchid .nb-location-edit{width:33px;height:33px;border:0;background:#f7eff8;color:#7950a1}
+.nb-orchid .nb-location-copy{gap:3px}
+.nb-orchid .nb-location-copy strong{font-size:14px}
+.nb-orchid .nb-location-copy>span{font-size:11px;color:#6b5b76}
+.nb-orchid .real-nearby-scope{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding:10px;background:#fff;border:1px solid #eee2ef}
+.nb-orchid .real-nearby-scope button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:6px 9px;border-radius:11px;border:1px solid #eee1ef;background:#fffafd;color:#5b3e70;font-size:12px}
+.nb-orchid .real-nearby-scope button[aria-pressed=true]{background:#f2e7fa;color:#593575;border-color:#c5a5d6}
+.nb-orchid .real-nearby-scope .nb-orchid-edit-city{border:0;background:none;color:#6f4991}
+.nb-orchid .real-nearby-scope small{font-size:11px;color:#6c5a78}
+.nb-orchid .nb-head{align-items:flex-start;padding:15px 1px 9px;gap:4px;flex-wrap:wrap}
+.nb-orchid .nb-head h3{margin:0 0 3px;color:#332541;font-size:19px;line-height:1.2;letter-spacing:-.035em;font-weight:790}
+.nb-orchid .nb-head p{color:#675971;font-size:11px}
+.nb-orchid .nb-count{border-color:#eee1ef;background:#f5ebfa;color:#674c78;padding:5px 7px;font-size:10px}
+.nb-orchid .nb-grid{gap:10px 9px}
+.nb-orchid .nb-card{gap:5px}
+.nb-orchid .nb-photo{border-radius:16px;border:1px solid #eddfef;background:#ece0f1;box-shadow:none}
+.nb-orchid .nb-photo-initial{position:absolute;inset:0;display:grid;place-items:center;color:#7950a1;font-size:30px;font-weight:800}
+.nb-orchid .nb-photo>img{position:absolute;inset:0}
+.nb-orchid .nb-person{color:#fff;text-shadow:0 1px 5px #23112a}
+.nb-orchid .nb-person strong{font-size:clamp(13px,3.8vw,17px)}
+.nb-orchid .nb-card-area{display:flex;align-items:center;gap:3px;position:absolute;top:7px;left:6px;padding:4px 5px;border-radius:999px;background:#fff5fcf1;color:#62407c;font-size:9px;font-weight:760}
+.nb-orchid .nb-bookmark{top:6px;right:6px;width:40px;height:40px;border:1px solid #f1e4f2;background:#fff9fc;color:#694481}
+.nb-orchid .nb-bookmark.is-saved{background:#7950a1;border-color:#7950a1;color:#fff}
+.nb-orchid .nb-interest{min-height:23px;border-color:#f0e2f1;background:#f8edf7;color:#604572;font-size:10px;padding:2px 6px}
+.nb-orchid .nb-interest>span:first-child{color:#7950a1}
+.nb-orchid .nb-empty{padding:18px 12px;background:#fffdfb;border-color:#eedff0;border-radius:20px;gap:7px}
+.nb-orchid .nb-empty>svg{color:#7950a1}
+.nb-orchid .nb-empty p,.nb-orchid .nb-footer{color:#6b5b76}
+.nb-orchid .nb-empty button,.nb-orchid .nb-more button{background:#7950a1;color:#fff;border:0;border-radius:13px;font-size:12px}
+.nb-orchid button:focus-visible{outline:2px solid #7950a1;outline-offset:2px}
+.nb-orchid-expand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:8px 9px;margin-bottom:9px;border-radius:12px;background:#f5eafa;color:#654578;font-size:11px}
+.nb-orchid-expand button{border:0;background:#7950a1;color:#fff;min-height:36px;border-radius:10px;padding:5px 8px;font-size:11px;font-weight:730}

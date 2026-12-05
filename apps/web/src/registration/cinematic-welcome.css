@@ -67,3 +67,30 @@ html[data-luemi-route="true"]::view-transition-new(root){animation-duration:.01m
  .cinematic-entry .intro-cta{animation:none}
  .cinematic-entry .primary-action{transition:none}
  ::view-transition-old(luemi-route),::view-transition-new(luemi-route){animation-duration:.01ms}}
+
+/* Refresh: campaign styling on entry only. Native fullscreen handshake and
+   the existing reduced-motion and route transition contracts are unchanged. */
+.entry-state.cinematic-entry::after{
+ background:linear-gradient(180deg,#14101974,transparent 30%,transparent 42%,#1a111c7d 59%,#19131cf8 81%,#19131c 100%);
+}
+.cinematic-entry .intro-age{
+ position:absolute;right:26px;top:calc(var(--brand-top) + 7px);padding:4px 8px;
+ border:1px solid #ffffff55;border-radius:10px;color:#fff;font-size:12px;font-weight:700;
+}
+.entry-state.cinematic-entry h1,.entry-state.cinematic-entry h1.intro-returning-title{
+ bottom:calc(177px + var(--bottom-safe));font-size:clamp(36px,10.7vw,54px);
+ font-weight:850;line-height:.98;letter-spacing:-.068em;text-wrap:pretty;max-width:370px;
+}
+.entry-state.cinematic-entry .intro-subtitle{
+ bottom:calc(127px + var(--bottom-safe));max-width:265px;color:#f4e3ec;font-size:14px;
+}
+.cinematic-entry .primary-action{
+ background:linear-gradient(110deg,#e4c2f4,#ffc5ca);color:#28162a;
+ box-shadow:0 9px 36px #160c1d47;border-color:#fff4;
+}
+@media(max-height:660px){
+ .entry-state.cinematic-entry h1,.entry-state.cinematic-entry h1.intro-returning-title{
+  bottom:calc(149px + var(--bottom-safe));font-size:clamp(32px,9vw,42px)
+ }
+ .entry-state.cinematic-entry .intro-subtitle{bottom:calc(101px + var(--bottom-safe))}
+}

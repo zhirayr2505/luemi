@@ -100,7 +100,9 @@ async function verifyIsolatedFastifyReceiver(
     ...config, logger: false, webhookSecret: candidate,
     // Never touch remote persistence or optional real providers during a proof.
     rem05b: undefined, rem05c: undefined, rem05d: undefined
-  });
+    // Synthetic receiver verifies the native in-process webhook fallback. Never
+    // let the welcome widget hit Telegram during deterministic proof checks.
+  }, async () => false);
   const payload = { message: { text: "/start", chat: { id: 13579, type: "private" } } };
   let checks = 0;
   try {

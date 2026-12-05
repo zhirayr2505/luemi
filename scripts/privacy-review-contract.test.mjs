@@ -19,7 +19,7 @@ test("public /privacy route accurately describes owner approval and pending effe
  const notice=readFileSync("apps/web/public/privacy.html","utf8");
  const server=readFileSync("apps/api/src/server.ts","utf8");
  const ui=readFileSync("apps/web/src/App.tsx","utf8");
- const v2=readFileSync("apps/web/src/registration/v2/RealRegistration.tsx","utf8");
+ const v2=readFileSync("apps/web/src/registration/daylight/DaylightRegistration.tsx","utf8");
  const steps=readFileSync("apps/web/src/registration/Steps.tsx","utf8");
  const privateHome=readFileSync("apps/web/src/registration/PrivateAccountView.tsx","utf8");
  for(const field of [
@@ -39,9 +39,9 @@ test("public /privacy route accurately describes owner approval and pending effe
  assert.match(server,/sendFile\("privacy.html"\)/);
  for(const file of [steps,privateHome])
   assert(file.includes('href="/privacy"'),"missing public policy link");
- assert.match(ui,/<RealRegistrationV2 draft=\{draft\}/,
+ assert.match(ui,/<DaylightRegistration draft=\{draft\}/,
   "Main app must render the real registration flow");
- assert.match(v2,/stage.id==="birthday"&&<div className="v2-real-groups">\{step\(2\)\}<RegistrationConsent/,
+ assert.match(v2,/stage===0&&<div className="daylight-fields orchid-identity">[\s\S]*?<RegistrationConsent data=\{draft\} patch=\{patch\}/,
   "The birthday and adult-confirmation screen must display the policy consent step");
  assert.doesNotMatch(v2,/setServerConsent|photoServerCount/,
   "The final registration screens must not ask for consent again");

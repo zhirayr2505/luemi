@@ -16,7 +16,8 @@ const DiscoveryApp = lazy(() => import("./discovery/DiscoveryApp").then(m => ({d
 const RealDiscoveryHome = lazy(() => import("./discovery/RealDiscoveryHome").then(m=>({default:m.RealDiscoveryHome})));
 const RealLiveFeed = lazy(() => import("./registration/RealLiveFeed").then(m=>({default:m.RealLiveFeed})));
 const RealChats = lazy(() => import("./chats/RealChats").then(m=>({default:m.RealChats})));
-import {RealRegistrationV2} from "./registration/v2/RealRegistration";
+import {DaylightRegistration} from "./registration/daylight/DaylightRegistration";
+import "./ui/luemi-daylight.css";
 import {readyRegistrationPhotos} from "./discovery/ProfileModel";
 import {startStartup} from "./startup/startup-coordinator";
 import {prewarmDiscoveryUi,prewarmDemoPhotos} from "./startup/discovery-prewarm";
@@ -69,7 +70,7 @@ declare global {
 }
 
 type AuthState = "connecting" | "outside-telegram" | "authorized" | "needs-bot" | "needs-invite" | "test-full" | "pending-deletion" | "error";
-const logoSrc = "/assets/brand/wordmark_original_raster_alpha_W06.webp";
+const logoSrc = "/assets/brand/luemi-daylight.svg";
 // Closed beta may never enter the synthetic Discovery deck.
 const realOnly=import.meta.env.VITE_LUEMI_REAL_ONLY==="1";
 const instantPublicationUi=import.meta.env.VITE_LUEMI_INSTANT_PUBLICATION_UI==="1";
@@ -144,7 +145,6 @@ export function App() {
   const heroSceneReady=visualReady&&heroViewportReady&&heroImageReady;
   const [introSequenceComplete,setIntroSequenceComplete]=useState(false);
   const routeTransitioning = useRef(false);
-  const [registrationFallback,setRegistrationFallback] = useState(false);
   const [phase,setPhase] = useState<"welcome"|"form">("welcome");
   const [demoOpen,setDemoOpen] = useState(false);
   const [realHome,setRealHome] = useState(false);
@@ -234,7 +234,7 @@ export function App() {
   const discoveryBackRef=useRef<()=>void>(()=>{});
   const realHomeBackRef=useRef<()=>void>(()=>{});
   const v2BackRef=useRef<()=>void>(()=>{});
-  const activeTheme="dark";
+  const activeTheme="light";
   const patch = useCallback((change:Partial<RegistrationDraft>)=>{
     persistEnabled.current=true;
     setStorageState("dirty");
@@ -835,7 +835,7 @@ export function App() {
       realOnly&&!remoteDraftPilot.enabled)return;
     if(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||
       document.visibilityState!=="visible"){
-      setRegistrationFallback(false);
+
       setPhase("form");
       return;
     }
@@ -845,21 +845,21 @@ export function App() {
       document.documentElement.dataset.luemiRoute="true";
       try{
         const transition=viewDocument.startViewTransition(()=>flushSync(()=>{
-          setRegistrationFallback(false);setPhase("form");
+          setPhase("form");
         }));
         const clear=()=>{delete document.documentElement.dataset.luemiRoute;routeTransitioning.current=false;};
         void transition.finished.then(clear,clear);
       }catch{
         delete document.documentElement.dataset.luemiRoute;
         routeTransitioning.current=false;
-        setRegistrationFallback(true);
+
         setPhase("form");
       }
       return;
     }
     // Older Android WebViews get one entrance on the new screen. A timed
     // exit followed by another entrance left an empty frame between them.
-    setRegistrationFallback(true);
+
     setPhase("form");
   };
   const beginDemo=()=>{if(realOnly){setError("Настоящая регистрация пока не подключена. Демонстрационные анкеты недоступны.");return;}setDemoOpen(true);setError("");};
@@ -1388,20 +1388,17 @@ export function App() {
   </main>;
   if(auth==="authorized"&&journey!==null)return <><BootReadySignal/>{journeyOverlay}</>;
   if(auth==="authorized"&&phase==="form"&&registrationV2Pilot&&!demoOpen)
-    return <><BootReadySignal/><RealRegistrationV2 draft={draft} key={scope??"registration"} patch={patch} photos={photos}
-       fallbackEntry={registrationFallback}
+    return <><BootReadySignal/><DaylightRegistration draft={draft} key={scope??"registration"} patch={patch} photos={photos}
        addPhotos={addPhotos} removePhoto={removePhoto} movePhoto={movePhoto}
-       resetDraft={resetDraft}
         onSave={()=>{void (realFeedPilot.enabled?confirmRealRegistration():
           remoteMediaPilot.enabled?confirmPrivateRegistration():persistServerDraft());}}
-        mediaEnabled={remoteMediaPilot.enabled}
        serverSaving={serverSaving||publishBusy}
        serverStatus={realFeedPilot.enabled?publishFeedback:serverStatus}
        mediaStatus={mediaStatus}
        storageError={storageState==="error"?(storageCode??"io"):null}
        restored={photosRestored} resumeReview={step===8&&privateDraftSaved}
        onRetryStorage={retryStorage}
-       onExit={()=>{setRegistrationFallback(false);setPhase("welcome");}} registerBack={registerV2Back}/></>;
+       onExit={()=>setPhase("welcome")} registerBack={registerV2Back}/></>;
   return <main ref={rootRef} className="luemi-shell" data-theme={activeTheme} data-phase={phase}
     data-registration-preview={auth==="authorized"&&phase==="form"&&!demoOpen&&step===8?"true":undefined}
     data-scene={auth==="authorized"&&phase==="form"?"form":"intro"}>
@@ -1414,10 +1411,11 @@ export function App() {
     {demoOpen&&auth==="authorized"&&!realFeedPilot.enabled&&!realOnly?<Suspense fallback={null}><DiscoveryApp draft={draft} photos={readyPhotos} onExit={exitDemo} registerBack={registerDiscoveryBack}/></Suspense>:null}
     {!demoOpen&&(auth!=="authorized"||phase==="welcome"?<section className={"entry-state cinematic-entry"+(heroSceneReady?" visually-ready":"")+(heroViewportReady?" hero-viewport-ready":"")+(heroImageReady?" hero-image-ready":"")} aria-live="polite">
       <div className="intro-mark">
-        <img src={logoSrc} alt="luemi" className="intro-logo"/>
+        <img src="/assets/brand/luemi-daylight-inverse.svg" alt="luemi" className="intro-logo"/>
       </div>
-      <h1 className={registrationStarted?"intro-returning-title":undefined}>Больше, чем знакомства</h1>
-      <p className="intro-subtitle">Реальные люди. Настоящие эмоции.<br/>Ближе, чем кажется.</p>
+      <span className="intro-age">18+</span>
+      <h1 className={registrationStarted?"intro-returning-title":undefined}>{registrationStarted?"Продолжим?":"Кто-то тебе близок."}</h1>
+      <p className="intro-subtitle">{registrationStarted?"Твой черновик анкеты уже здесь.":"Познакомься с теми, с кем есть о чём говорить."}</p>
       {auth==="outside-telegram"&&<p>Открой LUEMI через <a href="https://t.me/LuemiAppBot">@LuemiAppBot</a> внутри Telegram.</p>}
       {auth==="needs-bot"&&<><p>{realOnly?"Сервер авторизации пока недоступен. Повтори вход позже.":"Тестовый сервер готов, но авторизация пока отключена."}</p>
         {realOnly&&<button className="primary-action" type="button" onClick={()=>{setAuth("connecting");setConnectAttempt(v=>v+1);}}>Повторить вход</button>}</>}

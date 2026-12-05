@@ -10,7 +10,7 @@ const real=read("apps/web/src/discovery/RealDiscoveryHome.tsx");
 const carousel=read("apps/web/src/ui/PhotoCarousel.tsx");
 
 test("Moonstone Discovery uses the original centered wordmark and no header tool buttons",()=>{
- assert.match(header,/wordmark_original_raster_alpha_W06\.webp/);
+ assert.match(header,/luemi-daylight\.svg/);
  assert.doesNotMatch(header,/Bell|SlidersHorizontal|lh-browse-controls/);
  assert.match(css,/\.discovery-app\[data-feed-visible="true"\] \.lh-center\{[^}]*left:50%/);
 });

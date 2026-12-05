@@ -6,6 +6,7 @@ import {Flag} from "../ui/Flag";
 import {itemOf} from "../ui/InterestCatalog";
 import {useModalLayer} from "../ui/modal-layer";
 import "./for-you.css";
+import "./orchid-for-you.css";
 
 // Public For You: genuine published profiles, no fabricated online signals,
 // distance, daily changes, new-account timestamps or match percentages.
@@ -86,7 +87,7 @@ const Tile=memo(function Tile({person,draft,saved,onSave,onPerson,priority=false
    <span className="fy-tile-fade" aria-hidden="true"/>
    <span className="fy-tile-info">
     <strong>{person.name}, {person.age}</strong>
-    <span className="fy-tile-location"><Flag code={person.countryCode} size={12}/>{person.city}</span>
+    <span className="fy-tile-location"><Flag code={person.countryCode} size={12}/><span>{person.city}</span></span>
     {!compact&&<span className="fy-tile-detail">{reason(person,draft)}</span>}
    </span>
   </button>
@@ -172,11 +173,26 @@ export function RealForYou({draft,people,onPerson,saved,onSave,onMore,hasMore,mo
    )}
   </section>;
  };
- const expandedTitle=expanded==="best"?"Лучшие совпадения":topics.find(t=>t.id===expanded)?.title;
+ const expandedTitle=expanded==="best"?"Все рекомендации":topics.find(t=>t.id===expanded)?.title;
  const expandedPeople=expanded==="best"?ranked:expanded?collections[expanded]:[];
- return <div className="fy-root fy-real" data-layout="category-hub">
+ return <div className="fy-root fy-real fy-orchid" data-layout="category-hub">
   <div className="fy-scroll" ref={scroll} inert={!!expanded||manage} aria-hidden={!!expanded||manage}
    onScroll={event=>{if(!expanded&&!manage)onScrollTop?.(event.currentTarget.scrollTop);}}>
+   <header className="fy-orchid-hero" aria-label="Для вас">
+    <div className="fy-orchid-hero-copy">
+     <span className="fy-orchid-kicker"><Sparkles size={14} aria-hidden="true"/> РЕКОМЕНДАЦИИ</span>
+     <h2>Люди для вас</h2>
+     <p>Подборки по общим интересам, целям и городу.</p>
+    </div>
+    <svg className="fy-orchid-art" viewBox="0 0 116 116" fill="none" aria-hidden="true">
+     <circle cx="66" cy="50" r="44" stroke="#E1C5E7"/>
+     <circle cx="66" cy="50" r="34" stroke="#E7D2EE"/>
+     <path d="M66 74C54 66 40 56 40 44a14 14 0 0 1 26-7 14 14 0 0 1 26 7c0 12-14 22-26 30Z"
+      fill="#7950A1" fillOpacity=".08" stroke="#9568B0" strokeWidth="1.7" strokeLinejoin="round"/>
+     <path d="M30 71v14m-7-7h14m57-58v12m-6-6h12" stroke="#AB72BD" strokeWidth="1.5" strokeLinecap="round"/>
+     <circle cx="94" cy="78" r="3" fill="#C383AE"/><circle cx="38" cy="24" r="2" fill="#B786C9"/>
+    </svg>
+   </header>
    {visibleChips.length>0&&<nav className="fy-topic-chips" aria-label="Темы рекомендаций">
     {[visibleChips.slice(0,4),visibleChips.slice(4)].filter(group=>group.length>0).map((group,i)=>
      <div className="fy-chip-row" key={i} onPointerDown={e=>e.stopPropagation()}>
@@ -188,8 +204,8 @@ export function RealForYou({draft,people,onPerson,saved,onSave,onMore,hasMore,mo
     <span><Layers3 size={18}/>Мои подборки</span>
     <button type="button" onClick={()=>setManage(true)}><Settings2 size={16}/>Настроить<ArrowRight size={15}/></button>
    </div>
-   <section className="fy-intro" aria-label="Люди для тебя">
-    <div className="fy-section-header"><h3>Сегодня тебе подойдут</h3>
+   <section className="fy-intro" aria-label="Быстрый просмотр">
+    <div className="fy-section-header"><h3>Быстрый просмотр</h3>
      {ranked.length>0&&<button type="button" onClick={()=>setExpanded("best")}>Все <ArrowRight size={16}/></button>}
     </div>
     {ranked.length?<div className="fy-avatar-rail" role="group" aria-label="Быстрые рекомендации"
@@ -200,11 +216,11 @@ export function RealForYou({draft,people,onPerson,saved,onSave,onMore,hasMore,mo
       </button>
      </div>:<div className="fy-empty fy-empty-primary"><Sparkles size={21}/><div><strong>Рекомендации появятся здесь</strong><span>Пока нет опубликованных анкет, подходящих для подборок.</span></div></div>}
    </section>
-   {ranked.length>0&&<section className="fy-section fy-best" data-fy-section="best" aria-label="Лучшие совпадения">
-    <div className="fy-section-header"><h3>Лучшие совпадения</h3>
+   {ranked.length>0&&<section className="fy-section fy-best" data-fy-section="best" aria-label="Рекомендации по анкете">
+    <div className="fy-section-header"><h3><Sparkles size={18} aria-hidden="true"/> Рекомендации по анкете</h3>
      {ranked.length>0&&<button type="button" onClick={()=>setExpanded("best")}>Все <ArrowRight size={16}/></button>}
     </div>
-    {ranked.length?row(ranked,"Лучшие совпадения",false,true):
+    {ranked.length?row(ranked,"Рекомендации по анкете",false,true):
      <div className="fy-empty"><Sparkles size={17}/>Сейчас нет подходящих анкет. Попробуй изменить фильтры.</div>}
    </section>}
    {ranked.length>0&&shown.filter(id=>collections[id].length>0).map(section)}

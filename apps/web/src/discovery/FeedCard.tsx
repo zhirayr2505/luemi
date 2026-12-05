@@ -5,7 +5,7 @@ import {goals} from "../registration/model";
 import {goalLabel} from "../ui/PersonalizedCopy";
 import {PhotoCarousel} from "../ui/PhotoCarousel";
 import type {PhotoCarouselHandle} from "../ui/PhotoCarousel";
-import {InterestChip} from "../ui/InterestCatalog";
+import {InterestChip,itemOf} from "../ui/InterestCatalog";
 import {Flag} from "../ui/Flag";
 import {languages} from "../ui/Languages";
 import {impactHaptic,selectionHaptic} from "../ui/haptic";
@@ -140,6 +140,7 @@ export function FeedCard({person,saved,canUndo,active,busy,preview=false,onActio
  const commonInterestIds=useMemo(()=>new Set(viewerInterestIds),[viewerInterestIds]);
  const orderedInterests=useMemo(()=>person.interests.slice().sort((a,b)=>
   Number(commonInterestIds.has(b))-Number(commonInterestIds.has(a))),[person.interests,commonInterestIds]);
+ const sharedInterest=real?orderedInterests.filter(id=>commonInterestIds.has(id)).map(id=>itemOf(id)?.name).find(Boolean):undefined;
  const profileFacts=[
   ...(typeof person.heightCm==="number"&&person.heightCm>=90&&person.heightCm<=250?[{label:"Рост",value:`${person.heightCm} см`}]:[]),
   ...(person.occupation?.trim()?[{label:"Занятие",value:person.occupation.trim()}]:[]),
@@ -383,6 +384,7 @@ export function FeedCard({person,saved,canUndo,active,busy,preview=false,onActio
      <PhotoCarousel ref={photo} photos={person.photos} name={person.name} age={person.age} externalGesture
       prioritize={active} gpuSafe adaptive loop ambientActive={active} onCoverReady={onCoverReady} onIndexChange={setActivePhotoIndex}/>
      <div className="moonstone-photo-shade" aria-hidden="true"/>
+     {sharedInterest&&!preview&&<span className="orchid-shared-interest"><Heart size={13} aria-hidden="true"/><span>Ваш общий интерес: <strong>{sharedInterest}</strong></span></span>}
      {!real&&(onExitDemo?<button type="button" className="moonstone-demo-label" onClick={onExitDemo}>Демо</button>:<span className="moonstone-demo-label">Демо</span>)}
     </div>
     <div ref={compactInfo} className="moonstone-compact-info">

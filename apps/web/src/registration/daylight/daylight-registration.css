@@ -1,0 +1,173 @@
+.daylight-registration{
+ --dl-bg:#fffaf7;--dl-paper:#fff;--dl-ink:#332541;--dl-sub:#675971;--dl-line:#e9dfed;
+ --dl-accent:#7950a1;--dl-tint:#f3eefa;
+ color-scheme:light;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+ width:min(100%,520px);height:var(--daylight-height,100dvh);margin:0 auto;
+ background:var(--dl-bg);color:var(--dl-ink);text-align:left;
+ --luemi-text:var(--dl-ink);--luemi-text-secondary:var(--dl-sub);--luemi-text-muted:var(--dl-sub);
+ --luemi-border:var(--dl-line);--luemi-lavender:#785397;--luemi-rose:#785397;--luemi-border-active:#a98abd;
+ --ink:var(--dl-ink);--subtle:var(--dl-sub);--glass-edge:var(--dl-line);--line:var(--dl-line);--bg:var(--dl-bg);
+ --panel:#fff;--shadow:transparent;
+}
+.daylight-header{padding:14px 22px 10px;background:var(--dl-bg)}
+.daylight-registration[data-native-back=yes] .daylight-header{padding-top:max(72px,calc(var(--tg-content-safe-area-inset-top,0px) + 10px),calc(env(safe-area-inset-top,0px) + 28px))}
+.daylight-top{display:flex;align-items:center;gap:12px;min-height:44px}
+.daylight-mark{display:block;width:113px;height:35px;object-fit:contain;object-position:left}
+.daylight-icon-button,.daylight-counter{height:44px;min-width:44px;display:grid;place-items:center;border:1px solid var(--dl-line);background:#fff;border-radius:16px;color:var(--dl-ink)}
+.daylight-counter{height:32px;margin-left:auto;padding:0 10px;border-radius:999px;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums}
+.daylight-progress{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center;gap:5px;margin:13px 0 2px}
+.daylight-progress::before{content:"";position:absolute;left:10%;right:10%;height:1px;top:17px;background:#eadcef}
+.daylight-progress span{position:relative;display:grid;place-items:center;width:35px;height:35px;border-radius:12px;background:#f6eff8;border:1px solid #ebdfef;color:#846e90}
+.daylight-progress span[data-state="complete"]{background:#f1e6f6;color:#785397}
+.daylight-progress span[data-state="current"]{background:#7950a1;color:#fff;border-color:#7950a1}
+.daylight-scroll{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-padding-bottom:18px}
+.daylight-content{padding:20px 22px 25px;animation:dl-in .22s ease-out both}
+@keyframes dl-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.daylight-kicker{font-size:10px;letter-spacing:.16em;font-weight:800;color:#7b568f;margin-bottom:6px}
+.daylight-content h1{font-size:clamp(34px,9vw,44px);line-height:1.02;letter-spacing:-.059em;font-weight:800;margin:0;color:var(--dl-ink);outline:none;text-wrap:pretty}
+.daylight-detail{font-size:14px;line-height:1.47;color:var(--dl-sub);margin:10px 0 20px;max-width:342px}
+.daylight-fields{display:grid;gap:15px;min-width:0}
+.daylight-label,.daylight-fields legend{font-weight:750;font-size:13px;color:var(--dl-ink)}
+.daylight-label{display:grid;gap:7px;min-width:0}
+.daylight-label :is(input,textarea,select){min-height:49px;min-width:0;width:100%;padding:11px 13px;border:1px solid var(--dl-line);border-radius:15px;background:#fff;color:var(--dl-ink);font:500 16px system-ui}
+.daylight-label textarea{resize:vertical;min-height:78px}
+.daylight-fields fieldset{padding:0;border:0;margin:0;min-width:0}.daylight-fields legend{margin-bottom:7px}
+.daylight-segments{display:flex;gap:7px}
+.daylight-segments button{flex:1;min-height:47px;border:1px solid var(--dl-line);border-radius:15px;background:#fff;color:var(--dl-ink);font-size:13px;font-weight:650;padding:7px;text-wrap:balance}
+.daylight-segments button svg{flex:none;color:#7950a1}
+.daylight-segments button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:62px}
+.daylight-segments button[aria-pressed=true]{background:#f1e5f8;border-color:#c3a6d6}
+.daylight-registration :is(button,input,textarea,summary,select):focus-visible{outline:2px solid #8257a3;outline-offset:2px}
+.daylight-footer{padding:9px 22px max(16px,env(safe-area-inset-bottom),var(--tg-content-safe-area-inset-bottom,0px));border-top:1px solid #ece8de;background:var(--dl-bg)}
+.daylight-primary{min-height:54px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:11px 15px;border:1px solid #7950a1;background:var(--dl-accent);border-radius:18px;color:#fff;font-weight:800;font-size:15px}
+.daylight-primary:disabled{opacity:.55}
+.daylight-error,.daylight-note{display:flex;align-items:center;gap:8px;margin:4px 0;padding:11px 13px;border-radius:13px;font-size:12px;line-height:1.45}
+.daylight-error{background:#fbe2db;color:#812b21}.daylight-note{background:#f4ecf7;color:#715583}
+.daylight-registration :is(.glass-check,.glass-control,.glass-panel,.glass-choice,.mosaic-slot){background:#fff;color:var(--dl-ink);border-color:var(--dl-line);box-shadow:none}
+.daylight-registration .glass-check-indicator{border-color:#ad8bbe}.daylight-registration .glass-check.checked .glass-check-indicator{background:var(--dl-accent);color:var(--dl-ink)}
+.daylight-registration .glass-check a{color:#754d96;text-underline-offset:2px}
+.daylight-registration .geo-liquid-scopes button{background:#fff;color:var(--dl-ink);border-color:var(--dl-line)}
+.daylight-registration .geo-liquid-scopes button.active{background:#f1e5f8;border-color:#c3a6d6;color:var(--dl-ink)}
+.daylight-registration .double-range-track span{background:#9d77ba}
+.daylight-registration .age-range{padding:12px;border-radius:16px}
+.daylight-registration .double-age-range{height:46px;margin-top:8px}
+.daylight-registration .mosaic-slot{border-radius:16px}
+.daylight-registration .mosaic{gap:7px;grid-template-rows:repeat(3,clamp(65px,21vw,95px))}
+.daylight-registration .primary-photo{background:#4a2d62;color:#fff}
+.daylight-preview{position:relative;min-height:180px;height:clamp(200px,63vw,300px);border-radius:23px;overflow:hidden;background:#f2e7f6}
+.daylight-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.daylight-preview-text{position:absolute;inset:auto 0 0;padding:40px 15px 14px;display:grid;gap:4px;background:linear-gradient(transparent,#2b1938d9);color:#fff}
+.daylight-preview-text strong{font-size:26px;letter-spacing:-.04em}
+.daylight-preview-text span{display:flex;align-items:center;gap:5px;font-size:13px}
+.daylight-photo-pager{display:flex;justify-content:center;gap:8px}
+.daylight-photo-pager button{height:26px;width:26px;border-radius:50%;border:0;background:#eee4f3}
+.daylight-photo-pager button[aria-pressed=true]{background:#9e7ab5}
+.daylight-bio{border:1px solid var(--dl-line);border-radius:15px;background:#fff;padding:11px}
+.daylight-bio summary{padding:3px;font-size:13px;font-weight:720;cursor:pointer}
+.daylight-bio summary span{color:var(--dl-sub);font-weight:500;float:right}
+.daylight-bio .daylight-label{margin-top:8px}
+.daylight-text-button{justify-self:start;min-height:44px;background:none;border:0;color:#754d96;text-decoration:underline;text-underline-offset:3px;padding:0 5px}
+@media(prefers-reduced-motion:reduce){.daylight-content{animation:none}}
+.daylight-registration .geo-liquid-location,.daylight-registration .geo-city-area,
+.daylight-registration .geo-liquid-search-section,.daylight-registration .geo-liquid-city-editor{display:grid;gap:10px}
+.daylight-registration .geo-liquid-city{
+ display:flex;align-items:center;text-align:left;gap:10px;min-height:60px;width:100%;padding:10px;
+ border:1px solid var(--dl-line);border-radius:16px;background:#fff;color:var(--dl-ink);
+}
+.daylight-registration .geo-liquid-city-icon{padding:8px;display:grid;place-items:center;background:var(--dl-tint);border-radius:12px}
+.daylight-registration .geo-liquid-city-copy,.daylight-registration .geo-liquid-section-head{display:grid;gap:3px}
+.daylight-registration .geo-liquid-city-copy small,.daylight-registration .geo-liquid-section-head small{color:var(--dl-sub);font-size:11px}
+.daylight-registration .geo-liquid-edit{margin-left:auto;font-size:12px;color:#77508f}
+.daylight-registration :is(.geo-liquid-locate,.geo-liquid-cancel){display:flex;align-items:center;gap:7px;min-height:44px;background:transparent;color:#754d96;border:0;text-align:left;padding:2px 6px;font-size:13px;font-weight:650}
+.daylight-registration .geo-liquid-scopes{display:flex;gap:6px;flex-wrap:wrap}
+.daylight-registration .geo-liquid-scopes button{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;min-height:46px;padding:7px;border:1px solid var(--dl-line);border-radius:14px;font-size:12px}
+.daylight-registration .geo-liquid-scopes button:not(.active) .geo-scope-check{display:none}
+.daylight-registration .geo-input-wrap{display:flex;align-items:center;gap:6px}
+.daylight-registration .geo-city-suggestions{position:static;display:grid;margin-top:8px;background:#fff;border:1px solid var(--dl-line);border-radius:12px}
+.daylight-registration .geo-city-suggestions button{display:flex;align-items:center;gap:8px;min-height:44px;text-align:left;background:none;color:var(--dl-ink);border:0;padding:7px}
+.daylight-registration .geo-suggestion-country{margin-left:4px;color:var(--dl-sub)}
+html[data-luemi-route="true"] .daylight-registration{view-transition-name:luemi-route}
+.daylight-registration .geo-liquid-mode-panel{
+ border-radius:14px;padding:12px;background:#f4ecf7;color:#725687;
+}
+.daylight-registration .geo-liquid-mode-content{display:flex;align-items:center;gap:9px}
+.daylight-registration .geo-liquid-mode-copy{display:grid;gap:3px}
+.daylight-registration .geo-liquid-mode-copy strong{font-size:13px}
+.daylight-registration .geo-liquid-mode-copy small,.daylight-registration .geo-liquid-privacy{font-size:12px;line-height:1.42;color:var(--dl-sub)}
+.daylight-registration .geo-liquid-privacy{margin:0}
+.daylight-registration .photo-count{display:none}
+.daylight-registration .daylight-preview img{object-position:center 25%}
+
+/* Orchid onboarding: the identity card, place preview, preferences list,
+   photo grid and profile preview use distinct layouts and the same controls. */
+.orchid-heading{position:relative;margin:0 0 17px}
+.orchid-heading .daylight-detail{margin:8px 0 0}
+.orchid-heading--0{
+ isolation:isolate;overflow:hidden;padding:15px 14px 16px;
+ min-height:139px;border:1px solid #ecddf2;border-radius:22px;
+ background:linear-gradient(137deg,#f3e8fa,#faf0f1 90%);
+}
+.orchid-heading--0 h1{width:min(78%,265px);max-width:100%;font-size:clamp(29px,8.2vw,40px)}
+.orchid-heading--0 .daylight-detail{max-width:240px;padding-right:24px}
+.orchid-id-decoration{
+ display:grid;place-items:center;right:-11px;top:-7px;position:absolute;z-index:-1;
+ width:125px;height:125px;border-radius:50%;border:1px solid #ddc4ee;color:#aa80c4;background:#f1e5f9;transform:rotate(-12deg);
+}
+.orchid-id-decoration span{position:absolute;top:15px;right:26px;font-size:19px;color:#a06ebd}
+.orchid-person-card{
+ display:grid;gap:12px;padding:13px;
+ border:1px solid #eee3ec;border-radius:18px;background:#fff;box-shadow:0 6px 21px #3a204909;
+}
+.orchid-person-card .daylight-label>span{display:flex;align-items:center;gap:6px;color:#533765}
+.orchid-person-card .daylight-label>span svg{color:#8e62aa}
+.orchid-person-card .daylight-label input{background:#fffcfe}
+.orchid-gender{gap:9px}
+.orchid-gender button{flex-direction:row;min-height:44px}
+.orchid-map{
+ position:relative;height:77px;overflow:hidden;border-radius:17px;border:1px solid #eadcf3;
+ margin-top:12px;background:#f0e6f7;
+}
+.orchid-map svg{display:block;width:100%;height:100%}
+.orchid-location .geo-liquid-city{border-radius:17px;min-height:56px}
+.orchid-location .geo-liquid-city-icon{background:#f4e9f7;color:#8457a6}
+.orchid-location .geo-liquid-mode-panel{padding:9px 11px}
+.orchid-audience{display:grid;grid-template-columns:1fr;gap:7px}
+.orchid-audience button{
+ width:100%;min-height:48px;display:grid;grid-template-columns:34px 1fr 18px;gap:8px;
+ justify-items:start;text-align:left;padding:6px 10px;border-radius:15px;font-size:14px;
+}
+.orchid-choice-icon{
+ width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#f3e9f8;
+}
+.orchid-audience button[aria-pressed=true]{background:#f4eaf9;border-color:#bc98d1}
+.orchid-choice-status{width:15px;height:15px;border-radius:50%;border:1px solid #d5c0de}
+.orchid-choice-status:is(svg){padding:1px;border-color:#a078bb;background:#a078bb;color:#fff}
+.orchid-match-settings{
+ display:grid;gap:9px;padding:11px 12px;border:1px solid #eee3ed;border-radius:17px;background:#fff;
+}
+.orchid-match-settings .age-range{border:0;background:transparent;padding:0}
+.orchid-match-settings select{min-height:44px}
+.orchid-photo-heading{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.orchid-photo-heading>span{font-size:10px;letter-spacing:.11em;color:#745382;font-weight:800}
+.orchid-photo-heading .daylight-note{padding:5px 9px;margin:0;border-radius:999px}
+.orchid-photos .mosaic{grid-template-rows:repeat(2,clamp(100px,32vw,145px));gap:7px}
+.orchid-photos .mosaic-slot.mosaic-main{grid-column:auto;grid-row:auto;border-color:#9c78b4}
+.orchid-photos .mosaic-slot{border-radius:16px;background:#faf3fa}
+.orchid-photos .mosaic-slot:has(.add-photo){background:#f2e7f8;border-color:#c3a3d8}
+.orchid-photos .mosaic-slot:has(.add-photo) .add-photo{color:#8255a0}
+.orchid-photos .mosaic-slot>img{object-position:center 25%}
+.orchid-photos .primary-photo{background:#724b91}
+.orchid-review{gap:9px}
+.orchid-review .daylight-preview{height:clamp(218px,66vw,338px);border-radius:24px}
+.orchid-preview-mark{
+ display:flex;align-items:center;gap:5px;position:absolute;z-index:1;top:10px;left:10px;
+ background:#fff4fbec;color:#4f3563;font-weight:700;font-size:10px;padding:6px 8px;border-radius:999px;
+}
+.orchid-review .daylight-photo-pager{justify-content:flex-start;gap:7px;padding:0 2px}
+.orchid-review .daylight-photo-pager button{
+ width:44px;height:44px;overflow:hidden;border:2px solid transparent;border-radius:11px;background:#f0e6f5;padding:0;
+}
+.orchid-review .daylight-photo-pager button[aria-pressed=true]{border-color:#9a68b7}
+.orchid-review .daylight-photo-pager img{width:100%;height:100%;object-fit:cover;display:block}
+.orchid-review .daylight-text-button{min-height:38px}
+@media(min-width:420px){.orchid-match-settings{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:end}}

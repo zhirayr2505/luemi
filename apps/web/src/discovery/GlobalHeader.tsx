@@ -1,7 +1,7 @@
 import {forwardRef,useCallback,useLayoutEffect,useImperativeHandle,useRef} from "react";
 import "./global-header.css";
 
-const logo="/assets/brand/wordmark_original_raster_alpha_W06.webp";
+const logo="/assets/brand/luemi-daylight.svg";
 export type HeaderMode="browse"|"profile"|"chats";
 export type HeaderMotion={
   setScrollTop:(top:number)=>void;

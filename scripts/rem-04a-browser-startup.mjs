@@ -3,7 +3,7 @@ import {chromium} from "playwright";
 const browser=await chromium.launch({headless:true,channel:"chrome",args:["--no-sandbox"]});
 const context=await browser.newContext({viewport:{width:393,height:852}});
 const failures=[];
-const logo="/assets/brand/wordmark_original_raster_alpha_W06.webp";
+const logo="/assets/brand/luemi-daylight.svg";
 const once=(name)=>console.log("REM04A_STARTUP_BROWSER_PASS "+name);
 async function scenario({name,fontHang=false,logoError=false,auth="success",health="success",retry=false}){
  const p=await context.newPage();p.on("pageerror",e=>failures.push(e.message));

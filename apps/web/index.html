@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-luemi-daylight>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="theme-color" content="#151B25" />
+    <meta name="theme-color" content="#fffaf7" />
     <link rel="preload" as="image" href="/assets/registration/welcome-cinematic.webp" />
     <meta name="referrer" content="no-referrer" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.pixabay.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <title>LUEMI · Telegram Mini App</title>
     <style>
       html,body{min-height:100%;margin:0;background:#10151D;color:#fff}
-      /* Persistent first-paint poster, identical to the original hero photograph. */
+      /* Use the same poster as the React entry for a seamless first paint. */
       #luemi-boot{position:fixed;inset:0;z-index:2147483647;overflow:hidden;background:#10151D;
         color:#fff;font-family:system-ui,-apple-system,sans-serif}
       #luemi-boot::before{content:"";position:absolute;inset:0;
@@ -46,6 +46,14 @@
         border:1px solid rgba(255,255,255,.7);border-radius:999px;
         background:#C34865;color:#FFFFFF}
       @media(prefers-reduced-motion:reduce){#luemi-boot-spinner{animation-duration:1.8s}}
+    #luemi-boot{background:#202b39;color:#fffaf6}
+      #luemi-boot::before{inset:0;height:100%;border-radius:0;background-position:center 45%}
+      #luemi-boot::after{background:linear-gradient(180deg,#22172891 0%,#241c2a22 24%,#251c2d00 42%,#25193554 61%,#26172cda 85%,#25172ef6 100%)}
+      #luemi-boot-mark img{filter:none}
+      #luemi-boot-copy{left:28px;right:28px;text-align:left;text-shadow:none}
+      #luemi-boot-copy h1,#luemi-boot-copy p,#luemi-boot[data-state="error"] #luemi-boot-status{color:#fffaf6}
+      #luemi-boot-copy p{margin-left:0}
+      #luemi-boot-spinner{border-color:#d6e5f566;border-top-color:#d6e5f5}
     </style>
     <!-- Load Telegram first, then request fullscreen synchronously before the parser creates #root. -->
     <script src="/telegram-web-app.js"></script>
@@ -54,8 +62,8 @@
   <body>
     <div id="root"></div>
     <div id="luemi-boot" role="status" aria-live="polite">
-      <div id="luemi-boot-mark"><img src="/assets/brand/wordmark_original_raster_alpha_W06.webp" alt="LUEMI" /></div>
-      <div id="luemi-boot-copy"><h1>Больше, чем знакомства</h1><p>Реальные люди. Настоящие эмоции.<br/>Ближе, чем кажется.</p></div>
+      <div id="luemi-boot-mark"><img src="/assets/brand/luemi-daylight-inverse.svg" alt="LUEMI" /></div>
+      <div id="luemi-boot-copy"><h1>Кто-то тебе близок.</h1><p>Познакомься с теми, с кем есть о чём говорить.</p></div>
       <span id="luemi-boot-spinner" aria-hidden="true"></span>
       <p id="luemi-boot-status">Загружаем приложение…</p>
       <button id="luemi-boot-retry" type="button" hidden>Повторить открытие</button>

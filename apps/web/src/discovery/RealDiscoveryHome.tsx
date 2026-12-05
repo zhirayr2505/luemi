@@ -1,7 +1,8 @@
+import "./orchid-discovery.css";
 import {lazy,Suspense,useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from "react";
 import type {ReactNode} from "react";
 import type {CSSProperties} from "react";
-import {ChevronDown,CircleAlert,Heart,Images,UserRound,RefreshCw,Flag as FlagIcon,ShieldBan} from "lucide-react";
+import {ChevronDown,CircleAlert,Heart,Images,MapPin,Sparkles,UserRound,RefreshCw,Flag as FlagIcon,ShieldBan} from "lucide-react";
 import type {RegistrationDraft,SearchScope} from "../registration/model";
 import type {DemoKind,DemoPerson} from "./model";
 import {fromDemoPerson,type ProfileMasterData} from "./ProfileModel";
@@ -57,7 +58,7 @@ const navigationItems=[
  {id:"chats",label:"Чаты",icon:NavigationChats,countLabel:"Непрочитанные сообщения"},
  {id:"profile",label:"Профиль",icon:NavigationProfile}
 ] as const;
-const tabs=[["feed","Лента"],["for-you","Для тебя"],["nearby","Мир"]] as const;
+const tabs=[["feed","Лента",Images],["for-you","Для вас",Sparkles],["nearby","Рядом",MapPin]] as const;
 type MainTab=typeof navigationItems[number]["id"];
 type BrowseTab=typeof tabs[number][0];
 const androidWebView=typeof navigator!=="undefined"&&/Android/i.test(navigator.userAgent);
@@ -423,6 +424,7 @@ function LiveDeck({active,tab,draft,initialFeed,onPerson,onMatched,saved,onSave,
     }):
     <div className="discovery-deck-layer deck-active"><LuemiEmptyState className="real-discovery-empty" icon={Heart}
      title="Пока нет анкет" description="Когда появятся новые люди, ты увидишь их здесь.">
+      <img className="orchid-feed-empty-art" src="/assets/brand/orchid-discovery-empty.svg" alt="" aria-hidden="true" width="118" height="73"/>
       <button type="button" className="discovery-glass-button" onClick={onEditFilters}>Изменить фильтры</button>
       {qaAllowed&&<button type="button" className="discovery-glass-button" onClick={onTryDemo}>Посмотреть тестовые карточки</button>}
      {draft.searchScope==="city"&&!cursor&&<>
@@ -942,10 +944,10 @@ export function RealDiscoveryHome({draft,publishedProfile,ownerPhotoPreview=EMPT
      onPointerUp={e=>{if(e.pointerType!=="touch")up(e);}}
      onPointerCancel={e=>{if(e.pointerType!=="touch")up(e,true);}}
      onLostPointerCapture={e=>{if(e.pointerType!=="touch")up(e,true);}}>
-     {tabs.map(([id,label],i)=><button key={id} type="button" role="tab" className={browse===id?"active":""}
+     {tabs.map(([id,label,TabIcon],i)=><button key={id} type="button" role="tab" className={browse===id?"active":""}
       aria-selected={browse===id} tabIndex={browse===id?0:-1}
       onClick={()=>{if(performance.now()<clickBlockUntil.current)return;if(id==="feed"&&browse==="feed")setFilterOpen(true);else requestBrowseTab(i);}}>
-      {label}{id==="feed"&&<ChevronDown aria-hidden="true"/>}</button>)}
+      <TabIcon aria-hidden="true"/><span>{label}</span>{id==="feed"&&<ChevronDown className="orchid-tab-filter-arrow" aria-hidden="true"/>}</button>)}
      <span className="discovery-tab-underline" ref={underline} aria-hidden="true"
       style={{"--luemi-tab-offset":index*100+"%"} as CSSProperties}/>
     </div>

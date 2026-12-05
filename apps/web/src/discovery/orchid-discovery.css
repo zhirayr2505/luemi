@@ -1,0 +1,118 @@
+/* A paint-and-layout layer for real Discovery only. Existing photo media,
+   swipe arbitration, deck choreography, and Profile Soft Morph remain. */
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true]{
+ --orch-ink:#34263f;--orch-body:#635371;--orch-violet:#7950a1;--orch-line:#e9dfed;
+ --orch-paper:#fffaf7;--orch-tint:#f3e8f7;--orch-white:#fffdfb;
+ background:var(--orch-paper);color:var(--orch-ink);
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .lh-island img{
+ filter:none;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .discovery-ambient{
+ background:radial-gradient(ellipse at 87% 2%,#f2e7fb 0,transparent 58%),var(--orch-paper);
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .discovery-photo-ambient{
+ opacity:.13;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .discovery-top-tabs{
+ background:#fffafbee;border:1px solid var(--orch-line);border-radius:16px;
+ box-shadow:0 6px 19px #3a234a0d;backdrop-filter:none;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .discovery-top-tabs>button{
+ color:var(--orch-body);border-radius:12px;gap:6px;min-width:0;font-size:12px;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .discovery-top-tabs>button.active{
+ background:var(--orch-tint);color:#623d80;font-weight:780;
+}
+[data-luemi-daylight] .real-discovery-home .discovery-top-tabs .orchid-tab-filter-arrow{width:11px;height:11px}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-feed-card{
+ background:transparent;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-person-card{
+ background:#f0e5f4;border-color:#fff8;box-shadow:0 13px 28px #442e4e25;border-radius:26px;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-person-card .moonstone-photo,
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-person-card .moonstone-photo>.carousel-frame{
+ border-radius:25px;background:#d9c9e0;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-person-card .carousel-slide-adaptive{
+ background:#d9c9e0;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-person-card .moonstone-compact-info{
+ background:linear-gradient(180deg,#fff8fbf4,#fffaf7 65%);color:var(--orch-ink);
+ border-radius:17px 17px 24px 24px;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] :is(.moonstone-name,.moonstone-location,.moonstone-profile-toggle,.moonstone-profile-more){
+ color:var(--orch-ink);text-shadow:none;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] :is(.moonstone-profile-toggle,.moonstone-profile-more,.moonstone-goal){
+ background:#f1e7f7;border-color:#e9ddf1;color:#624281;box-shadow:none;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-person-card .moonstone-goal-mark{
+ background:#e9d9f3;color:#794fa4;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-person-card .moonstone-photo-indicator i{background:#d6c6df}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-person-card .moonstone-photo-indicator i.active{background:#8958ab}
+.orchid-shared-interest{
+ position:absolute;z-index:3;top:13px;left:13px;max-width:calc(100% - 26px);
+ display:flex;align-items:center;gap:6px;padding:7px 10px;
+ color:#5f3b78;background:#fff9fcf5;border:1px solid #fff9;border-radius:999px;
+ font-size:11px;font-weight:600;white-space:nowrap;pointer-events:none;
+}
+.orchid-shared-interest svg{flex:none}
+.orchid-shared-interest>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-actions-vivid>button{
+ background:#fffafa;color:#775297;border:1px solid #e8daee;box-shadow:0 6px 14px #4f355a1a;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-actions-vivid>.moonstone-like-button{
+ color:#fff;background:#7950a1;border-color:#7950a1;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-actions-vivid>.moonstone-special-button,
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-actions-vivid>.moonstone-save-button.is-saved{
+ background:#f2e3fa;color:#70479b;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-actions-vivid>.moonstone-pass-button{color:#99576e}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-actions-vivid>button:focus-visible{
+ outline:2px solid #8251ab;outline-offset:3px;
+}
+[data-luemi-daylight] .real-discovery-home .real-discovery-empty{
+ background:linear-gradient(145deg,#fffaf8,#f5eafa);border-color:#eddef3;color:#513969;
+}
+.orchid-feed-empty-art{display:block;max-height:73px;object-fit:contain;order:-1}
+@media(max-width:360px){
+ [data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .discovery-top-tabs>button{gap:4px;font-size:11px}
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true][data-browse-page=feed][data-profile-mode=false]:has(.discovery-deck-stage.has-profiles)>.discovery-photo-ambient{
+ opacity:.12;visibility:visible;background:#f0e2f6;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-person-card :is(.moonstone-name,.moonstone-location){
+ color:#34263f;text-shadow:none;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-person-card .moonstone-compact-info{
+ background:#fff9fc;color:#34263f;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-person-card :is(.moonstone-profile-toggle,.moonstone-profile-more,.moonstone-goal){
+ background:#f1e7f7;border-color:#e9ddf1;color:#624281;box-shadow:none;filter:none;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .discovery-tab-underline{opacity:0}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true]>.discovery-bottom-nav .discovery-nav-item>span{
+ display:block;font-size:10px;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-person-card .moonstone-compact-info{
+ background:transparent;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-person-card .moonstone-compact-info::before{
+ background:#fff9fc;border-radius:17px 17px 24px 24px;
+}
+[data-luemi-daylight] .real-discovery-home[data-feed-visible=true] .moonstone-feed-card[data-expanded=true] .moonstone-person-card :is(.moonstone-name,.moonstone-location){
+ color:#fff9fc;
+}
+[data-luemi-daylight] .discovery-app.real-discovery-home[data-feed-visible=true]>.discovery-bottom-nav .discovery-nav-item .luemi-nav-label{
+ display:block;color:inherit;font-size:9px;white-space:nowrap;
+}
+[data-luemi-daylight] .discovery-app.real-discovery-home[data-feed-visible=true]>.discovery-bottom-nav .discovery-nav-item{
+ display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;
+}
+[data-luemi-daylight] .discovery-app.real-discovery-home[data-feed-visible=true]>.discovery-bottom-nav .discovery-nav-item .luemi-nav-label{
+ position:static;width:auto;height:auto;clip-path:none;margin:0;overflow:visible;
+}

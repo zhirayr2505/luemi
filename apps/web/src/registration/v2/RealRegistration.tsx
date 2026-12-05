@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from "react";
 import {flushSync} from "react-dom";
-import {ArrowRight,Check,Eye,LoaderCircle,Pencil,X} from "lucide-react";
+import {ArrowLeft,ArrowRight,Check,Eye,LoaderCircle,Pencil,X} from "lucide-react";
 import {RegistrationReview} from "./RegistrationReview";
 import {itemOf,tint} from "../../ui/InterestCatalog";
 import {RegistrationStep,RegistrationConsent,type PhotoItem} from "../Steps";
@@ -8,6 +8,7 @@ import {birthDateValid,nameValid,selectedCityValid,validateStep,type Registratio
 import {findExactDuplicatePhotoIds} from "./duplicate-photos";
 import "./preview.css";
 import "./runtime.css";
+import "./refresh.css";
 
 interface Props{
  fallbackEntry:boolean;
@@ -298,8 +299,13 @@ export function RealRegistrationV2(p:Props){
        if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
      }}/>
      <header className="v2-header">
-       <img src="/assets/brand/wordmark_original_raster_alpha_W06.webp"
-         className="v2-header-logo" alt="LUEMI" draggable={false}/>
+       <div className="v2-refresh-header-row">
+         {!window.Telegram?.WebApp?.BackButton&&<button type="button" className="v2-refresh-back" aria-label="Назад"
+           disabled={changingStep||photoChecking||p.serverSaving} onClick={back}><ArrowLeft size={18}/></button>}
+         <img src="/assets/brand/wordmark_original_raster_alpha_W06.webp"
+           className="v2-header-logo" alt="LUEMI" draggable={false}/>
+         <span className="v2-stage-counter" aria-hidden="true">{index+1}<span> / {stages.length}</span></span>
+       </div>
        <div className="v2-progress" role="progressbar" aria-label="Прогресс регистрации"
          aria-valuenow={index+1} aria-valuemin={1} aria-valuemax={stages.length}
          aria-valuetext={`Шаг ${index+1} из ${stages.length}`}>
@@ -309,6 +315,7 @@ export function RealRegistrationV2(p:Props){
      <section key={stage.id} ref={body}
        className="v2-body" aria-labelledby="v2-title">
        <div className={"v2-stage-heading"+(stage.id==="about"?" v2-stage-heading--about":"")}>
+         <div className="v2-stage-kicker" aria-hidden="true">{stage.id==="review"?"ПРЕДПРОСМОТР":"ТВОЯ АНКЕТА"}</div>
          <h1 id="v2-title">{stage.title}</h1>
          <p className="v2-subtitle">{stage.subtitle}</p>
          {stage.id==="about"&&<section
@@ -337,6 +344,12 @@ export function RealRegistrationV2(p:Props){
            </div>
          </section>}
        </div>
+       {stage.id==="about"&&!fieldConfirmActive&&<button type="button" className="v2-optional-jump"
+         disabled={changingStep||!continueReady} onClick={advance}>Заполнить позже <ArrowRight size={16}/></button>}
+       {stage.id==="photos"&&<p className="v2-photo-status" role="status">
+         <strong>{photos.filter(photo=>photo.status==="ready").length} / 6</strong>
+         <span>Для предпросмотра нужно минимум 3 готовых фото</span>
+       </p>}
        {stage.id==="identity"&&step(1)}
        {stage.id==="birthday"&&<div className="v2-real-groups">{step(2)}<RegistrationConsent data={draft} patch={p.patch}/></div>}
        {stage.id==="location"&&step(3)}

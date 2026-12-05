@@ -18,7 +18,7 @@ export async function prewarmDiscoveryUi(signal:AbortSignal):Promise<void>{
   if(signal.aborted){resolve();return;}
   image.onload=()=>{if(typeof image.decode==="function")void image.decode().then(finish,finish);else finish();};
   image.onerror=finish;
-  image.src="/assets/brand/wordmark_original_raster_alpha_W06.webp";
+  image.src="/assets/brand/luemi-daylight.svg";
  });
  await Promise.allSettled([modules,brand,document.fonts.ready]);
 }

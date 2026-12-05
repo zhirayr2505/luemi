@@ -142,18 +142,18 @@ test("true backdrop sampling is restricted to static chrome, moving profiles sta
  assert.match(optics,/\.moonstone-pass-button/);
  assert.doesNotMatch(optics,/setInterval\(/);
 });
-test("Telegram system chrome and entire app share same Vivid Matte theme",()=>{
+test("Telegram system chrome shares the Daylight app tokens",()=>{
  assert.match(app,/getComputedStyle\(document.documentElement\)/);
  assert.match(app,/getPropertyValue\("--luemi-bg"\)/);
  assert.match(app,/installMoonstoneOptics\(document\)/);
- assert.match(markup,/name="theme-color" content="#151B25"/);
- assert.match(app,/wordmark_original_raster_alpha_W06\.webp/);
- assert.ok(existsSync("apps/web/public/assets/brand/wordmark_original_raster_alpha_W06.webp"),
-  "original LUEMI logo must remain unchanged and bundled");
+ assert.match(markup,/name="theme-color" content="#fffaf7"/);
+ assert.match(app,/luemi-daylight\.svg/);
+ assert.ok(existsSync("apps/web/public/assets/brand/luemi-daylight.svg"),
+  "Daylight LUEMI logo must be bundled");
 });
 
 
-test("Vivid Matte ships one dark shell, not a dormant legacy light palette",()=>{
+test("The shell resolves the theme through semantic tokens",()=>{
  const shell=read("apps/web/src/styles.css");
  assert.match(shell,/--bg:var\(--luemi-bg\)/,"base shell must use Vivid Matte tokens before route hydration");
  assert.doesNotMatch(shell,/--bg:\s*#|--ink:\s*#|--lavender:\s*#|--pink:\s*#/i,

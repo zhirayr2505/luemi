@@ -230,7 +230,7 @@ assert.match(geo,/className="geo-liquid-scopes"/,
  "Search scope is a keyboard-safe segmented control instead of a dropdown");
 assert.doesNotMatch(geo,/scopeOpen|setScopeOpen|scope-popover-anchor/,
  "The retired scope dropdown and its state must not be mounted");
-assert.match(app,/className="intro-subtitle">Реальные люди\. Настоящие эмоции/,
+assert.match(app,/className="intro-subtitle">\{registrationStarted\?"Твой черновик анкеты уже здесь\.":"Познакомься с теми, с кем есть о чём говорить\."\}/,
  "Welcome screen needs the cinematic supporting line");
 assert.match(app,/webApp\?\.setBottomBarColor\?\.\(background\)/,
  "Android system navigation area must match the active registration background");

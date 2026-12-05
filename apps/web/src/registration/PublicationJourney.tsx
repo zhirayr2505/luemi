@@ -76,7 +76,7 @@ export function PublicationJourney({phase,error,onRetry,onBack,onComplete}:{
    <span className="luemi-publication-orbit is-outer" aria-hidden="true"/>
    <span className="luemi-publication-orbit is-inner" aria-hidden="true"/>
    <div className="luemi-publication-logo">{complete?<Heart size={82} strokeWidth={1.3} fill="currentColor" aria-hidden="true"/>:
-    <img src="/assets/brand/wordmark_original_raster_alpha_W06.webp" alt="luemi"/>}</div>
+    <img src="/assets/brand/luemi-daylight.svg" alt="luemi"/>}</div>
   </div>
   <div className="luemi-publication-bottom">
    {failed?<span className="luemi-publication-failed-icon" aria-hidden="true">♡</span>:null}

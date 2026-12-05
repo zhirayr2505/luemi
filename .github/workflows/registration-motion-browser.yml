@@ -9,6 +9,9 @@ on:
       - 'apps/web/public/telegram-early-fullscreen.js'
       - 'scripts/intro-fullscreen-browser.mjs'
       - 'apps/web/registration-motion-qa.html'
+      - 'apps/web/registration-daylight-qa.html'
+      - 'scripts/registration-daylight-browser.mjs'
+      - 'apps/web/src/ui/luemi-daylight.css'
       - 'scripts/registration-motion-browser.mjs'
       - 'scripts/registration-focus-browser.mjs'
       - '.github/workflows/registration-motion-browser.yml'
@@ -53,6 +56,7 @@ jobs:
           node scripts/registration-motion-browser.mjs
           node scripts/registration-focus-browser.mjs
           node scripts/intro-fullscreen-browser.mjs
+          node scripts/registration-daylight-browser.mjs
       - name: Preserve synthetic seven-stage screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -60,5 +64,6 @@ jobs:
           name: registration-motion-${{ github.run_id }}
           path: |
             qa-artifacts/registration-motion/**
+            qa-artifacts/registration-daylight/**
             /tmp/registration-motion-qa.log
           if-no-files-found: ignore

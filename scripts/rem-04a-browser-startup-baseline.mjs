@@ -21,7 +21,7 @@ try{
   window.__rem04aAcceptedBrand={started:0,decoded:0,failed:0};
   const originalDecode=HTMLImageElement.prototype.decode;
   HTMLImageElement.prototype.decode=function(...args){
-   if(!(this.currentSrc||this.src||"").includes("wordmark_original_raster_alpha_W06.webp"))
+   if(!(this.currentSrc||this.src||"").includes("luemi-daylight.svg"))
     return originalDecode.apply(this,args);
    window.__rem04aAcceptedBrand.started++;
    return originalDecode.apply(this,args).then(value=>{

@@ -1,0 +1,79 @@
+/* Registration only; shared profile gestures, form validation, and native
+   scroll/keyboard geometry remain owned by the original runtime. */
+.v2-runtime{
+ --luemi-bg-deep:#19171d;
+ --luemi-text:#fcf8fa;
+ --luemi-text-secondary:#d1c5d0;
+ --luemi-rose:#f0bbd8;
+ --luemi-lavender:#d0bbf7;
+ --luemi-accent:#d1b3f4;
+ --luemi-coral:#f697a9;
+ --luemi-border:#ffffff24;
+ --luemi-border-active:#edc0e0a6;
+ --luemi-glass-accent-fill:linear-gradient(118deg,#e1c0f1,#ffc2c6);
+ --panel:#24212a;
+}
+.v2-runtime .v2-device{box-shadow:none}
+.v2-runtime .v2-refresh-header-row{display:flex;align-items:center;gap:12px;min-height:44px}
+.v2-runtime .v2-refresh-header-row .v2-header-logo{width:91px;height:34px;align-self:center}
+.v2-runtime .v2-refresh-back{
+ display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;
+ color:#f8edf7;border:1px solid #ffffff25;background:#ffffff09;border-radius:16px;
+}
+.v2-runtime .v2-refresh-back:disabled{opacity:.55}
+.v2-runtime .v2-stage-counter{
+ margin-left:auto;border:1px solid #ffffff24;background:#26222b;color:#fbedf8;
+ border-radius:999px;padding:7px 11px;font-size:12px;font-weight:780;font-variant-numeric:tabular-nums;
+}
+.v2-runtime .v2-stage-counter span{color:#c3b4c5;font-weight:600}
+.v2-runtime .v2-progress{height:4px;min-height:4px;background:#ffffff19}
+.v2-runtime .v2-stage-heading::before{
+ background:linear-gradient(#19171d 0%,#19171d 53%,#19171de0 66%,#19171d40 93%,#19171d00 100%);
+}
+.v2-runtime .v2-stage-heading::after{display:none}
+.v2-runtime .v2-stage-kicker{color:#e5b3d5;font-size:10px;font-weight:800;letter-spacing:.18em;margin:4px 0 9px}
+.v2-runtime .v2-body h1{font-size:clamp(29px,8.35vw,41px);letter-spacing:-.06em;font-weight:840;line-height:1.04;text-wrap:pretty}
+.v2-runtime .v2-subtitle{color:#d1c5d0;font-size:14px;min-height:0}
+.v2-runtime .v2-stage-heading+.form-stack,.v2-runtime .v2-stage-heading+.v2-real-groups{margin-top:13px}
+.v2-runtime :is(.glass-field,.glass-choice,.mosaic-slot){border-radius:18px;border-color:#efcfeb3d}
+.v2-runtime .mosaic-slot{background:#28232e}
+.v2-runtime .mosaic-slot.mosaic-main{border-color:#e4b7df90;box-shadow:none}
+.v2-runtime .v2-optional-jump{
+ display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;
+ margin:7px 0 15px;border:1px solid #ffffff25;border-radius:16px;background:#28232f;color:#f2c9e6;font-size:13px;font-weight:700;
+}
+.v2-runtime .v2-optional-jump:disabled{opacity:.6}
+.v2-runtime .v2-photo-status{
+ display:flex;align-items:center;gap:11px;padding:10px 12px;margin:6px 0 15px;
+ background:#28232f;border:1px solid #ffffff1a;border-radius:15px;color:#dfcfe1;font-size:12px;
+}
+.v2-runtime .v2-photo-status strong{color:#ffdcf4;font-size:15px;white-space:nowrap}
+.v2-runtime .v2-footer::before{background:linear-gradient(#19171d00,#19171dca 60%,#19171d)}
+.v2-runtime .v2-next:not(.is-incomplete),.v2-runtime .v2-publish:not(:disabled),
+.v2-runtime .v2-next.is-incomplete.v2-next-confirm{color:#241624}
+.v2-runtime .v2-next.is-incomplete:not(.v2-next-confirm),.v2-runtime .v2-draft-save:disabled{
+ color:#dfc6de;background:#2d2533;border-color:#e8bcdf38;
+}
+.v2-runtime :is(.v2-refresh-back,.v2-optional-jump):focus-visible{outline:2px solid #f3bddc;outline-offset:3px}
+.v2-runtime :is(.glass-control,.v2-input){
+ background:#2a252e;border-color:#e7c7e74e;box-shadow:none;
+}
+.v2-runtime :is(.glass-control,.v2-input):focus{
+ background:#302833;border-color:#efbddd;box-shadow:0 0 0 2px #efbddd38;
+}
+.v2-runtime :is(.glass-choice,.v2-choice,.category-chip,.glass-panel,.age-range,.glass-check,.v2-note),
+.v2-runtime .preferences-step .v2-goal-choice,
+.v2-runtime .geo-liquid-scopes button{
+ background:#28242e;border-color:#e5c4e335;box-shadow:none;
+}
+.v2-runtime .glass-choice.selected,.v2-runtime .v2-choice.is-selected,.v2-runtime .category-chip.selected,
+.v2-runtime .dob-step .glass-choice.selected,
+.v2-runtime .preferences-step>.choice-section .glass-choice.selected,
+.v2-runtime .preferences-step .v2-goal-choice.is-selected,
+.v2-runtime .geo-liquid-scopes button.active{
+ background:#493247;border-color:#f0bbdda3;color:#fff4fb;box-shadow:none;
+}
+@media(forced-colors:active){
+ .v2-runtime .v2-progress-fill{forced-color-adjust:none;background:Highlight}
+ .v2-runtime :is(.v2-refresh-back,.v2-optional-jump):focus-visible{outline-color:Highlight}
+}

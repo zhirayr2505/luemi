@@ -233,7 +233,7 @@ export function OwnerPremiumProfile({view,ownerDetails,active=true,onEdit,onSett
     onClick={()=>pickPhoto(index)}/>)}
   </div>
   <div className="owner-profile-brand" translate="no">
-   <img src="/assets/brand/wordmark_original_raster_alpha_W06.webp" alt="LUEMI" decoding="async"/>
+   <img src="/assets/brand/luemi-daylight.svg" alt="LUEMI" decoding="async"/>
   </div>
   {isOwner&&<header className="owner-profile-topbar">
    <button type="button" className="owner-profile-glass owner-profile-edit-top" onClick={onEdit} aria-label="Редактировать профиль">

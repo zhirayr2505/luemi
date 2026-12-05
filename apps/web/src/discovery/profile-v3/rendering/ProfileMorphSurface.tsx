@@ -84,7 +84,7 @@ export function ProfileMorphSurface({data=syntheticProfile,viewport}:ProfileMorp
  };
  return <div className="v3-root" ref={root} data-testid="v3-root" data-progress="0">
   <div className="v3-backing"/><div className="v3-ambient"/>
-  <img className="v3-logo" src="/assets/brand/wordmark_original_raster_alpha_W06.webp" alt="LUEMI"/>
+  <img className="v3-logo" src="/assets/brand/luemi-daylight.svg" alt="LUEMI"/>
   <div className="v3-hero"><div className="v3-mask" ref={mask} data-testid="v3-photo-mask">
    <img ref={img} src={data.photo.src} data-photo-id={data.photo.id} alt="Синтетическое фото" draggable={false}/>
    <div className="v3-ring"/></div>

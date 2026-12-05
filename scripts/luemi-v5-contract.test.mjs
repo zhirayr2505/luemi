@@ -30,8 +30,8 @@ test("secondary real routes keep Vivid Matte surfaces without decorative motion 
  assert.match(publication,/\.luemi-publication-petals\{display:none\}/);
 });
 
-test("the immutable original raster remains the global brand source",()=>{
- assert.match(header,/wordmark_original_raster_alpha_W06\.webp/);
+test("the new daylight vector is the global brand source",()=>{
+ assert.match(header,/luemi-daylight\.svg/);
  assert.doesNotMatch(header,/>\s*luemi\s*</i);
 });
 

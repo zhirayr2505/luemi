@@ -1,0 +1,81 @@
+import assert from "node:assert/strict";
+import {mkdir} from "node:fs/promises";
+import {chromium} from "playwright";
+const base=process.env.LUEMI_QA_ORIGIN||"http://127.0.0.1:5173";
+const browser=await chromium.launch({headless:true,
+ ...(process.env.LUEMI_CHROMIUM_PATH?{executablePath:process.env.LUEMI_CHROMIUM_PATH,args:["--no-sandbox"]}:{})});
+const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,locale:"ru-RU",isMobile:true,hasTouch:true});
+const errors=[];page.on("pageerror",error=>errors.push(error.message));
+const out="qa-artifacts/registration-daylight";
+await mkdir(out,{recursive:true});
+try{
+ await page.route("**/api/**",route=>{
+  const url=new URL(route.request().url());
+  if(url.pathname.endsWith("/geo/search"))return route.fulfill({json:{results:[{id:"qa:lisbon",city:"Лиссабон",country:"Португалия",countryCode:"PT"}]}});
+  return route.fulfill({status:404,json:{}});
+ });
+ await page.goto(base+"/registration-daylight-qa.html");
+ const box=page.locator(".daylight-registration");
+ const next=()=>page.getByRole("button",{name:/^(Указать город|К предпочтениям|К фотографиям)$/}).click();
+ const expectStep=async(stage)=>{
+  await box.locator('[aria-valuenow="'+(stage+1)+'"]').waitFor();
+  assert.equal(await box.getAttribute("data-stage"),String(stage));
+  assert.equal(await box.locator(".daylight-progress svg").count(),5,"each registration step shows an icon");
+  await page.waitForTimeout(260);
+  assert.equal(await box.evaluate(node=>node.scrollWidth<=node.clientWidth),true);
+ };
+ const shot=async n=>page.screenshot({path:out+"/"+n+".png"});
+ await expectStep(0);
+ assert.equal(await box.locator(".orchid-person-card").count(),1);
+ await next();assert.match(await page.getByRole("alert").innerText(),/Введи имя/);
+ await page.getByLabel("Твоё имя").fill("Алекс");
+ await page.getByLabel("Дата рождения").fill("2020-05-12");
+ await next();assert.match(await page.getByRole("alert").innerText(),/18 лет/);
+ await page.getByLabel("Дата рождения").fill("1998-05-12");
+ await page.getByRole("button",{name:"Мужчина",exact:true}).click();
+ await next();assert.match(await page.getByRole("alert").innerText(),/условия регистрации/);
+ await page.getByRole("checkbox").check();await next();await expectStep(1);
+ await page.getByRole("button",{name:"Назад"}).click();await expectStep(0);
+ assert.equal(await page.getByLabel("Твоё имя").inputValue(),"Алекс");await shot("identity");
+ await next();await expectStep(1);
+ assert.equal(await box.locator(".orchid-map").count(),1);
+ await page.getByRole("button",{name:"Выбрать город"}).click();
+ await page.getByPlaceholder("Название города").fill("Лиссабон");
+ await page.getByRole("option",{name:/Лиссабон/}).click();await shot("city");
+ await next();await expectStep(2);
+ for(const label of ["С женщинами","С мужчинами","Со всеми"]){
+  const button=page.getByRole("button",{name:label,exact:true});
+  assert.equal(await button.locator("svg").count(),1,label+" must display an icon");
+ }
+ await page.getByRole("button",{name:"Со всеми"}).click();
+ await page.getByRole("combobox",{name:"Цель знакомства"}).selectOption("dates");
+ await page.setViewportSize({width:320,height:640});await expectStep(2);
+ await page.setViewportSize({width:390,height:844});await shot("intent");
+ await next();await expectStep(3);
+ await page.getByRole("button",{name:"Посмотреть анкету"}).click();
+ assert.match(await page.getByRole("alert").innerText(),/трёх/);
+ const file=page.locator('input.native-photo-input[type="file"]');
+ const basic=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9u/JqYQAAAAASUVORK5CYII=","base64");
+ const same={name:"same.png",mimeType:"image/png",buffer:basic};
+ await file.setInputFiles([same,same,same]);
+ await page.getByRole("button",{name:"Посмотреть анкету"}).click();
+ await page.getByText("Есть одинаковые фотографии.",{exact:false}).waitFor();
+ for(const button of await page.getByRole("button",{name:/Удалить фото/}).all().then(b=>b.reverse()))await button.click();
+ const art=process.env.LUEMI_QA_PHOTO_PREFIX;
+ await file.setInputFiles(art?[0,1,2].map(n=>art+n+".jpg"):[0,1,2].map(n=>({name:n+".png",mimeType:"image/png",buffer:Buffer.concat([basic,Buffer.from([n+1])])})));
+ assert.match(await page.getByText(/3 \/ 6/).first().innerText(),/3 \/ 6/);
+ const cells=await page.locator(".orchid-photos .mosaic-slot").evaluateAll(nodes=>nodes.map(node=>({row:Math.round(node.getBoundingClientRect().y),width:Math.round(node.getBoundingClientRect().width)})));
+ assert.equal(new Set(cells.map(cell=>cell.row)).size,2,"six photo slots are arranged in two rows");
+ assert.ok(Math.max(...cells.map(cell=>cell.width))-Math.min(...cells.map(cell=>cell.width))<=1,"all photo slots have equal width");
+ await shot("photos");
+ await page.getByRole("button",{name:"Посмотреть анкету"}).click();await expectStep(4);
+ assert.match(await page.locator(".daylight-preview-text strong").innerText(),/Алекс, \d+/);
+ await page.getByRole("button",{name:"Фото 2",exact:true}).click();
+ assert.equal(await page.getByRole("button",{name:"Фото 2",exact:true}).getAttribute("aria-pressed"),"true");
+ assert.equal(await box.locator(".daylight-photo-pager button img").count(),3,"preview uses photo thumbnails rather than anonymous dots");
+ await shot("review");
+ await page.getByRole("button",{name:"Создать анкету"}).click();
+ await page.getByTestId("qa-synthetic-complete").waitFor();
+ assert.deepEqual(errors,[]);
+ console.log("Daylight registration: 5 stages, recovery via Back, 18+, consent, city, narrow layout, duplicate check, review and synthetic submit PASS");
+}finally{await browser.close();}

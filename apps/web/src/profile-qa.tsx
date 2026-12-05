@@ -179,7 +179,7 @@ function ReactionsQA(){
   }).catch(()=>{});
   return()=>controller.abort();
  },[]);
- return ready?<main className="luemi-shell" data-theme="dark" data-phase="form">
+ return ready?<main className="luemi-shell" data-theme={document.documentElement.hasAttribute("data-luemi-daylight")?"light":"dark"} data-phase="form">
   <Suspense fallback={null}>
    <ReactionsApplication draft={draft} publishedProfile={undefined} accountPanel={null} onEdit={()=>{}}/>
   </Suspense>
@@ -198,4 +198,7 @@ qaWindow.__luemiQaUnmount=()=>{
  cleanupOptics?.();cleanupOptics=null;
 };
 qaWindow.__luemiQaRemount=mountFixture;
-mountFixture();
+if(new URLSearchParams(location.search).get("orchid")==="1"){
+ document.documentElement.setAttribute("data-luemi-daylight","");
+ void Promise.all([import("./ui/vivid-discovery.css"),import("./ui/luemi-daylight.css")]).then(mountFixture);
+}else mountFixture();

@@ -1,0 +1,54 @@
+/* Only the actual app and the Daylight QA harness opt in. Keep legacy
+   contrast rules available for components not yet rebuilt. */
+:root[data-luemi-daylight]{
+ color-scheme:light;
+ --luemi-bg:#fffaf7;--luemi-bg-deep:#faf4f5;--luemi-bg-top:#fffdfb;
+ --luemi-surface:#fffdfa;--luemi-surface-raised:#fff;--luemi-glass:#f3edf6;
+ --luemi-glass-accent:#7950a1;--luemi-accent:#7950a1;--luemi-coral:#9d72b8;--luemi-coral-light:#dfc9ee;
+ --luemi-peach:#f1c8b7;--luemi-dusty-rose:#f6e5ec;--luemi-lavender:#78548d;--luemi-rose:#775090;
+ --luemi-text:#332541;--luemi-text-secondary:#5e4d6c;--luemi-text-muted:#6a5a77;
+ --luemi-border:#36254329;--luemi-border-active:#986eb681;--luemi-focus:#8659a0;
+ --luemi-danger:#a82f27;--luemi-success:#326741;--luemi-disabled:#786687;--luemi-ink-on-accent:#fff;
+ --luemi-glass-fill:linear-gradient(160deg,#fffdfa,#f7eef7);
+ --luemi-glass-accent-fill:linear-gradient(145deg,#8c61ae,#7950a1);
+ --luemi-glass-solid:#fffdfa;--luemi-glass-line:#323e5423;--luemi-glass-light:#ffffff;
+ --luemi-shadow:0 12px 28px #27384b12;--luemi-shadow-contact:0 4px 13px #27384b14;
+}
+[data-luemi-daylight] .luemi-shell{--panel:#fffdfa;--mist-lavender:#f3e8f4;--mist-rose:#f8ede5}
+[data-luemi-daylight] .luemi-shell:has(.cinematic-entry),
+[data-luemi-daylight] .entry-state.cinematic-entry{background:#202b39;color:#fffaf6}
+[data-luemi-daylight] .entry-state.cinematic-entry::before{
+ inset:0;height:100%;border-radius:0;background-position:center 45%;
+}
+[data-luemi-daylight] .entry-state.cinematic-entry::after{
+ display:block;background:linear-gradient(180deg,#22172891 0%,#241c2a22 24%,#251c2d00 42%,#25193554 61%,#26172cda 85%,#25172ef6 100%);
+}
+[data-luemi-daylight] .cinematic-entry .intro-logo{width:152px;filter:none}
+[data-luemi-daylight] .cinematic-entry .intro-age{color:#fffaf6;border-color:#fff8;background:#16203065}
+[data-luemi-daylight] .entry-state.cinematic-entry h1{color:#fffaf6;text-shadow:0 3px 20px #111c2c75}
+[data-luemi-daylight] .entry-state.cinematic-entry .intro-subtitle{color:#edf0f5;text-shadow:0 2px 10px #111c2c75}
+[data-luemi-daylight] .cinematic-entry .intro-cta .primary-action{
+ background:#f1e4f8;color:#392749;border-color:#ffffff75;border-radius:18px;box-shadow:0 8px 26px #1620344d;
+}
+:root[data-luemi-daylight],:root[data-luemi-daylight] body,:root[data-luemi-daylight] #root{background:#fffaf7;color:#332541}
+[data-luemi-daylight] .luemi-shell .luemi-v5-segments button{
+ background:#f5edf6;color:#604f6e;border-color:#303e5428;
+}
+[data-luemi-daylight] .luemi-shell .luemi-v5-segments button.active{
+ background:#f0e4f7;color:#332541;border-color:#aa81c066;
+}
+[data-luemi-daylight] .luemi-shell .discovery-glass-button,[data-luemi-daylight] .luemi-shell .nav-circle:not(.forward){
+ background:#fffdfa;color:#614b73;border-color:#303e5428;box-shadow:none;
+}
+[data-luemi-daylight] .luemi-shell .luemi-v5-empty-mark,[data-luemi-daylight] .luemi-shell .luemi-v5-skeleton{
+ background:#f1e7f6;border-color:#303e5428;color:#7950a1;
+}
+[data-luemi-daylight] .discovery-app>.discovery-bottom-nav{
+ background:#fffdf6f2;border-color:#303e5428;box-shadow:0 6px 21px #27384b1a;
+}
+[data-luemi-daylight] .discovery-app>.discovery-bottom-nav .discovery-nav-item{
+ color:#6f5c80;
+}
+[data-luemi-daylight] .discovery-app>.discovery-bottom-nav .discovery-nav-item.active{
+ background:#f0e4f7;color:#362543;
+}

@@ -57,11 +57,17 @@ try{
  },null,{timeout:4000});
  const result=await intro.evaluate(el=>({
   height:el.getBoundingClientRect().height,
+  imageHeight:parseFloat(getComputedStyle(el,"::before").height),
+  imageInsets:["top","right","bottom","left"].map(edge=>getComputedStyle(el,"::before").getPropertyValue(edge)),
+  imageRadius:getComputedStyle(el,"::before").borderRadius,
   imageAnimation:getComputedStyle(el,"::before").animationName,
   imageOpacity:Number(getComputedStyle(el,"::before").opacity)
  }));
  assert.ok(Math.abs(result.height-915)<=3,
   "first visible hero must match the final fullscreen viewport height");
+ assert.ok(Math.abs(result.imageHeight-result.height)<=2,"the photo covers the full app viewport height");
+ assert.deepEqual(result.imageInsets,["0px","0px","0px","0px"],"the hero has no gutters");
+ assert.equal(result.imageRadius,"0px","the hero is edge-to-edge without a card frame");
  assert.equal(result.imageAnimation,"none");
  assert.ok(result.imageOpacity>=.99,"cinematic photo is fully revealed without a resize animation");
  assert.deepEqual(failures,[],"no uncaught errors during fullscreen handoff");

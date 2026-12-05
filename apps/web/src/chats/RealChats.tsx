@@ -522,7 +522,7 @@ export function RealChats({
  const inbox=<section className="luemi-chats lc-route lc-list-route" data-real-chats="true" data-chat-theme="eclipse" data-vivid-reference="v8">
   <div className="lc-inbox-chrome">
    <div className="lc-inbox-brand">
-    <img src="/assets/brand/wordmark_original_raster_alpha_W06.webp" alt="LUEMI" width="88" height="30" decoding="async"/>
+    <img src="/assets/brand/luemi-daylight.svg" alt="LUEMI" width="88" height="30" decoding="async"/>
    </div>
    <header className="lc-heading"><h2>Чаты</h2></header>
    <div className="lc-inbox-tabs" role="tablist" aria-label="Категории чатов">
@@ -571,7 +571,7 @@ export function RealChats({
   {active&&<section ref={gestures.route} {...gestures.events} data-native-back={nativeBack||undefined}
    inert={showAttachments} className="luemi-chats lc-route lc-thread-route" data-real-chats="true" data-chat-theme="luemi" data-vivid-reference="v8">
   <header className="lc-chat-header">
-   <div className="lc-thread-logo"><img src="/assets/brand/wordmark_original_raster_alpha_W06.webp" alt="LUEMI" width="83" height="29"/></div>
+   <div className="lc-thread-logo"><img src="/assets/brand/luemi-daylight.svg" alt="LUEMI" width="83" height="29"/></div>
    {selected.length>0?<div className="lc-selection lc-header-islands">
     <LuemiIconButton className="lc-island lc-glass" label="Снять выделение" onClick={()=>setSelected([])}><X size={21}/></LuemiIconButton>
     <strong className="lc-glass">Выбрано: {selected.length}</strong>

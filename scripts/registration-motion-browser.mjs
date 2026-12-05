@@ -241,6 +241,15 @@ try{
  // Telegram back returns to the biography stage.
  await page.evaluate(()=>window.__luemiQABack?.());
  await stage("about");
+ assert.match(await page.locator(".v2-stage-counter").innerText(),/5\s*\/\s*7/);
+ const savedBiography=await page.getByPlaceholder("Что тебя радует? Чем любишь заниматься?").inputValue();
+ await page.getByRole("button",{name:"Заполнить позже"}).click();
+ await stage("photos");
+ assert.match(await page.locator(".v2-photo-status").innerText(),/0\s*\/\s*6/);
+ assert.equal(await page.getByRole("button",{name:"Посмотреть анкету"}).isDisabled(),true);
+ await page.getByRole("button",{name:"Назад"}).click();
+ await stage("about");
+ assert.equal(await page.getByPlaceholder("Что тебя радует? Чем любишь заниматься?").inputValue(),savedBiography);
  await next("photos");
  const png=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9u/JqYQAAAAASUVORK5CYII=","base64");
  await page.locator('input.native-photo-input[type="file"]').setInputFiles([0,1,2].map((i)=>({

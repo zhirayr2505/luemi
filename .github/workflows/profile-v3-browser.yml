@@ -93,6 +93,7 @@ jobs:
           done
           if [[ "$ready" -ne 1 ]]; then cat /tmp/luemi-v3-vite.log; exit 1; fi
           node scripts/discovery-v9-browser.mjs
+          node scripts/orchid-discovery-browser.mjs
           node scripts/discovery-v10-modal-browser.mjs
           node scripts/chats-v1-browser-smoke.mjs
           node scripts/profile-v3-browser-smoke.mjs
