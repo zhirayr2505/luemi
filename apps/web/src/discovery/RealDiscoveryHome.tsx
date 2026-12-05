@@ -921,7 +921,7 @@ export function RealDiscoveryHome({draft,publishedProfile,ownerPhotoPreview=EMPT
  },[canNavigateBack,invokeBack,registerBack]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==="Escape")backRef.current();};
   window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);},[]);
- return <section className="discovery-app real-discovery-home afterglow-discovery"
+ return <section className="discovery-app real-discovery-home afterglow-discovery pulse-discovery"
   data-feed-visible={mainTab==="discover"?"true":"false"} data-browse-page={browse} data-profile-renderer={androidWebView?"android":"standard"} data-profile-mode={mainTab==="profile"||!!person||!!demoVisitor?"true":"false"}
   data-main-tab={mainTab} data-chat-thread={chatThreadOpen?"true":"false"}>
   <div className="discovery-ambient" aria-hidden="true"/>
@@ -931,9 +931,9 @@ export function RealDiscoveryHome({draft,publishedProfile,ownerPhotoPreview=EMPT
    <div className="discovery-photo-ambient-tint"/>
   </div>
   {mainTab==="discover"&&<>
-   <GlobalHeader ref={header} mode="browse"/>
-   <div className="afterglow-browse-header"><span>Знакомства</span>
-    <button type="button" onClick={()=>setFilterOpen(true)} aria-label="Фильтры знакомств"><AfterglowTune/></button>
+   <GlobalHeader ref={header} mode="browse" brand="/assets/afterglow/pulse-mark.svg"/>
+   <div className="afterglow-browse-header">
+    <button type="button" onClick={()=>setFilterOpen(true)} aria-label="Фильтры знакомств"><AfterglowTune/><span>Фильтры</span></button>
    </div>
   </>}
   <div className="discovery-main-panels">

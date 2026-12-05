@@ -178,8 +178,8 @@ export function RealForYou({draft,people,onPerson,saved,onSave,onMore,hasMore,mo
   <div className="fy-scroll" ref={scroll} inert={!!expanded||manage} aria-hidden={!!expanded||manage}
    onScroll={event=>{if(!expanded&&!manage)onScrollTop?.(event.currentTarget.scrollTop);}}>
    <header className="afterglow-editorial-head">
-    <span>01 / ПОДБОРКИ</span><h2>Есть что <em>обсудить.</em></h2>
-    <p>Анкеты на основе твоих интересов и настроек поиска.</p>
+    <h2>Для вас</h2>
+    <p>Люди, с которыми может быть что-то общее.</p>
    </header>
    {visibleChips.length>0&&<nav className="fy-topic-chips" aria-label="Темы рекомендаций">
     {[visibleChips.slice(0,4),visibleChips.slice(4)].filter(group=>group.length>0).map((group,i)=>

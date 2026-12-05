@@ -10,12 +10,13 @@ export type HeaderMotion={
 };
 type Props={
   mode:HeaderMode;
+  brand?:string;
 };
 const clamp=(v:number)=>Math.max(0,Math.min(1,v));
 const smooth=(p:number)=>p*p*(3-2*p);
 
 export const GlobalHeader=forwardRef<HeaderMotion,Props>(function GlobalHeader(
- {mode},ref
+ {mode,brand=logo},ref
 ){
  // Avoid a second filtered logo raster on Android Telegram WebView.
  const androidClient=typeof navigator!=="undefined"&&/Android/i.test(navigator.userAgent);
@@ -83,8 +84,8 @@ export const GlobalHeader=forwardRef<HeaderMotion,Props>(function GlobalHeader(
   <div className="lh-center">
    <button className="lh-island" type="button" ref={island} onClick={toggleIsland}
      aria-label="LUEMI" title="LUEMI">
-    <img src={logo} alt="luemi" decoding="async" fetchPriority="high"/>
-    {!androidClient&&<img src={logo} alt="" aria-hidden="true" className="lh-logo-contrast" decoding="async"/>}
+    <img src={brand} alt="luemi" decoding="async" fetchPriority="high"/>
+    {!androidClient&&<img src={brand} alt="" aria-hidden="true" className="lh-logo-contrast" decoding="async"/>}
    </button>
   </div>
  </header>;

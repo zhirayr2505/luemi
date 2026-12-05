@@ -14,6 +14,7 @@ import "./ui/luemi-v5.css";
 import "./ui/liquid-glass.css";
 import "./ui/vivid-routes.css";
 import "./design/afterglow.css";
+import "./design/pulse-discovery.css";
 import {installMoonstoneOptics} from "./ui/moonstone-optics";
 
 const base=newDraft("ZHIIIRRO");

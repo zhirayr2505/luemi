@@ -372,9 +372,12 @@ export function FeedCard({person,saved,canUndo,active,busy,preview=false,onActio
   settle((Math.abs(velocity)>.42?velocity<0:progress.current-velocity*.16>=.5)?1:0);
  };
  const activePhoto=person.photos[activePhotoIndex]?.src??person.photos[0]?.src??"";
+ const indicator=<div className="moonstone-photo-indicator" aria-label={`Фото ${activePhotoIndex+1} из ${person.photos.length}`}>
+  {person.photos.map((item,index)=><i key={item.id} className={index===activePhotoIndex?"active":""}/>)}
+ </div>;
  const detailPhotoStyle={"--profile-photo":activePhoto?"url("+JSON.stringify(activePhoto)+")":"none"} as CSSProperties;
  return <div className="discovery-deck-current moonstone-feed" aria-hidden={!active}>
-  <article ref={card} className="moonstone-feed-card" data-expanded={expanded} style={detailPhotoStyle}
+  <article ref={card} className="moonstone-feed-card" data-expanded={expanded} data-photo-first={real||undefined} style={detailPhotoStyle}
    onPointerDownCapture={down} onPointerMoveCapture={move} onPointerUpCapture={event=>finish(event)}
    onPointerCancelCapture={event=>finish(event,true)} onLostPointerCapture={event=>{if(event.target===event.currentTarget)finish(event,true);}}
    onClickCapture={event=>{if(performance.now()<blockClickUntil.current){event.preventDefault();event.stopPropagation();}}}>
@@ -383,16 +386,15 @@ export function FeedCard({person,saved,canUndo,active,busy,preview=false,onActio
      <PhotoCarousel ref={photo} photos={person.photos} name={person.name} age={person.age} externalGesture
       prioritize={active} gpuSafe adaptive loop ambientActive={active} onCoverReady={onCoverReady} onIndexChange={setActivePhotoIndex}/>
      <div className="moonstone-photo-shade" aria-hidden="true"/>
+     {real&&<div className="pulse-photo-rail">{indicator}</div>}
      {!real&&(onExitDemo?<button type="button" className="moonstone-demo-label" onClick={onExitDemo}>Демо</button>:<span className="moonstone-demo-label">Демо</span>)}
     </div>
     <div ref={compactInfo} className="moonstone-compact-info">
     <div className="moonstone-indicator-row">
-     <div className="moonstone-photo-indicator" aria-label={`Фото ${activePhotoIndex+1} из ${person.photos.length}`}>
-      {person.photos.map((item,index)=><i key={item.id} className={index===activePhotoIndex?"active":""}/>) }
-     </div>
+     {!real&&indicator}
      <button type="button" className="moonstone-profile-toggle" disabled={!available} aria-expanded={expanded}
       aria-label={expanded?"Свернуть анкету":"Раскрыть анкету"} onClick={()=>settle(target.current===1?0:1)}>
-      <ChevronUp/>
+      <ChevronUp/>{real&&<span>{expanded?"Свернуть":"О человеке"}</span>}
      </button>
     </div>
     <div className="moonstone-name-row"><button type="button" className="moonstone-name" disabled={!available} onClick={onOpenProfile}>

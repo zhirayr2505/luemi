@@ -64,8 +64,8 @@ export function RealNearby({draft,people,onPerson,saved,onSave,onMore,hasMore,mo
  return <section className="nb-root" aria-label="Рядом · опубликованные анкеты">
   <div className="nb-scroll" onScroll={e=>onScrollTop?.(e.currentTarget.scrollTop)}>
    <header className="afterglow-editorial-head">
-    <span>02 / ГЕОГРАФИЯ</span><h2>Начни <em>рядом.</em></h2>
-    <p>Выбери, где искать знакомства.</p>
+    <h2>Рядом</h2>
+    <p>Укажи город или расширь поиск.</p>
    </header>
    <button className="nb-location" type="button" onClick={()=>setSettings(s=>!s)}
     aria-expanded={settings} aria-label={"Настройки географического поиска: "+heading}>
