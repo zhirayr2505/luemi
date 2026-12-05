@@ -31,7 +31,7 @@ test("secondary real routes keep Vivid Matte surfaces without decorative motion 
 });
 
 test("the immutable original raster remains the global brand source",()=>{
- assert.match(header,/wordmark_original_raster_alpha_W06\.webp/);
+ assert.match(header,/luemi\.svg/);
  assert.doesNotMatch(header,/>\s*luemi\s*</i);
 });
 
@@ -84,7 +84,7 @@ test("V5 match avatars use the current component class instead of retired select
 
 test("retired CSS does not override the current one-theme registration UI",()=>{
  const shell=read("apps/web/src/styles.css");
- const welcome=read("apps/web/src/registration/cinematic-welcome.css");
+ const welcome=read("apps/web/src/design/afterglow.css");
  for(const retired of ["theme-switch","theme-dock","dob-grid","draft-clear-action",
   "edit-profile-action","luemi-privacy-footer"]){
   assert.equal(shell.includes("."+retired),false,"stale shell selector: "+retired);

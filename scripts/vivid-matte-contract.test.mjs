@@ -15,8 +15,8 @@ test("Vivid Matte palette is authoritative and loaded last",()=>{
  assert.match(entry,/import "\.\/ui\/luemi-v5\.css";[\s\S]*?import "\.\/ui\/vivid-routes\.css";[\s\S]*?import "\.\/ui\/vivid-discovery\.css";/);
 });
 test("the four destinations map to their accessible labels and SVG glyphs",()=>{
- for(const dest of ['{id:"discover",label:"Знакомства",icon:NavigationDiscover','{id:"likes",label:"Симпатии",icon:NavigationLikes',
-  '{id:"chats",label:"Чаты",icon:NavigationChats','{id:"profile",label:"Профиль",icon:NavigationProfile'])
+ for(const dest of ['{id:"discover",label:"Знакомства",icon:AfterglowBrowse','{id:"likes",label:"Симпатии",icon:AfterglowHeart',
+  '{id:"chats",label:"Чаты",icon:AfterglowChats','{id:"profile",label:"Профиль",icon:AfterglowPerson'])
   assert.ok(home.includes(dest),dest);
  assert.doesNotMatch(chats,/Чаты из бликов|Архив пока не поддерживается/);
  assert.doesNotMatch(home,/\["bliki"/);

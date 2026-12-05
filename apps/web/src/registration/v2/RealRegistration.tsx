@@ -8,6 +8,7 @@ import {birthDateValid,nameValid,selectedCityValid,validateStep,type Registratio
 import {findExactDuplicatePhotoIds} from "./duplicate-photos";
 import "./preview.css";
 import "./runtime.css";
+import {AfterglowStageIcon} from "../../design/Afterglow";
 
 interface Props{
  fallbackEntry:boolean;
@@ -288,7 +289,7 @@ export function RealRegistrationV2(p:Props){
    stage.id==="photos"?photoReady(photos):true;
  const fieldConfirmActive=["identity","birthday","location","about"].includes(stage.id)&&focusedField!==null;
 
- return <main ref={viewportRoot} className="v2-canvas v2-runtime" data-theme="dark"
+ return <main ref={viewportRoot} className="v2-canvas v2-runtime afterglow-registration" data-theme="light"
    data-fallback-entry={p.fallbackEntry?"true":undefined}
    data-telegram-ui={window.Telegram?.WebApp?"true":"false"} aria-label="Регистрация LUEMI V2">
    <div ref={device} className="v2-device" data-screen={stage.id} data-field-focus={focusedField!==null?"true":undefined}
@@ -298,17 +299,18 @@ export function RealRegistrationV2(p:Props){
        if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
      }}/>
      <header className="v2-header">
-       <img src="/assets/brand/wordmark_original_raster_alpha_W06.webp"
+       <img src="/assets/afterglow/luemi.svg"
          className="v2-header-logo" alt="LUEMI" draggable={false}/>
        <div className="v2-progress" role="progressbar" aria-label="Прогресс регистрации"
          aria-valuenow={index+1} aria-valuemin={1} aria-valuemax={stages.length}
          aria-valuetext={`Шаг ${index+1} из ${stages.length}`}>
-         <span className="v2-progress-fill" style={{transform:`scaleX(${(index+1)/stages.length})`}}/>
+         {stages.map((item,position)=><span key={item.id} className="afterglow-step-dot" data-state={position===index?"current":position<index?"done":"next"}/>) }
        </div>
      </header>
      <section key={stage.id} ref={body}
        className="v2-body" aria-labelledby="v2-title">
        <div className={"v2-stage-heading"+(stage.id==="about"?" v2-stage-heading--about":"")}>
+         <div className="afterglow-step-stamp"><AfterglowStageIcon id={stage.id}/><span>АНКЕТА / {String(index+1).padStart(2,"0")}</span></div>
          <h1 id="v2-title">{stage.title}</h1>
          <p className="v2-subtitle">{stage.subtitle}</p>
          {stage.id==="about"&&<section

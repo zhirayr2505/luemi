@@ -3,6 +3,8 @@ on:
   pull_request:
     branches: [main, staging/telegram-miniapp-20261019]
     paths:
+      - 'apps/web/src/design/**'
+      - 'scripts/afterglow-ui-browser.mjs'
       - 'apps/web/src/discovery/profile-v3/**'
       - 'apps/web/src/discovery/owner-profile/**'
       - 'apps/web/profile-v3-preview.html'
@@ -93,6 +95,7 @@ jobs:
           done
           if [[ "$ready" -ne 1 ]]; then cat /tmp/luemi-v3-vite.log; exit 1; fi
           node scripts/discovery-v9-browser.mjs
+          node scripts/afterglow-ui-browser.mjs
           node scripts/discovery-v10-modal-browser.mjs
           node scripts/chats-v1-browser-smoke.mjs
           node scripts/profile-v3-browser-smoke.mjs

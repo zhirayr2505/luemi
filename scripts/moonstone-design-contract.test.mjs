@@ -142,14 +142,16 @@ test("true backdrop sampling is restricted to static chrome, moving profiles sta
  assert.match(optics,/\.moonstone-pass-button/);
  assert.doesNotMatch(optics,/setInterval\(/);
 });
-test("Telegram system chrome and entire app share same Vivid Matte theme",()=>{
- assert.match(app,/getComputedStyle\(document.documentElement\)/);
- assert.match(app,/getPropertyValue\("--luemi-bg"\)/);
+test("Telegram system chrome and application share Afterglow paper",()=>{
+ const afterglow=read("apps/web/src/design/afterglow.css");
+ assert.match(afterglow,/--ag-paper:#faf4e9/i);
+ assert.match(app,/const background="#FAF4E9"/);
+ assert.match(app,/setHeaderColor\?\.\(background\)/);
  assert.match(app,/installMoonstoneOptics\(document\)/);
- assert.match(markup,/name="theme-color" content="#151B25"/);
- assert.match(app,/wordmark_original_raster_alpha_W06\.webp/);
- assert.ok(existsSync("apps/web/public/assets/brand/wordmark_original_raster_alpha_W06.webp"),
-  "original LUEMI logo must remain unchanged and bundled");
+ assert.match(markup,/name="theme-color" content="#FAF4E9"/);
+ assert.match(app,/luemi\.svg/);
+ assert.ok(existsSync("apps/web/public/assets/afterglow/luemi.svg"),
+  "the current LUEMI wordmark must be bundled");
 });
 
 

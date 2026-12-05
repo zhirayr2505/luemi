@@ -24,7 +24,7 @@ test("REAL_ONLY runs the approved LUEMI shell, not the provisional list shell",(
 });
 
 test("real published discovery preserves four routes and three approved reference tabs",()=>{
- for(const label of ["Знакомства","Симпатии","Чаты","Профиль","Лента","Для тебя","Мир"])
+ for(const label of ["Знакомства","Симпатии","Чаты","Профиль","Лента","Для вас","Рядом"])
   assert(shell.includes('"'+label+'"'),label+" missing");
  assert.match(shell,/<GlobalHeader/);
  assert.match(shell,/<LuemiBottomNavigation items=\{navigationItems\}/);

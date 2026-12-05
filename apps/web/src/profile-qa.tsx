@@ -13,6 +13,7 @@ import "./styles.css";
 import "./ui/luemi-v5.css";
 import "./ui/liquid-glass.css";
 import "./ui/vivid-routes.css";
+import "./design/afterglow.css";
 import {installMoonstoneOptics} from "./ui/moonstone-optics";
 
 const base=newDraft("ZHIIIRRO");
@@ -170,6 +171,12 @@ let cleanupOptics:(()=>void)|null=null;
 const qaWindow=window as Window&{__luemiQaUnmount?:()=>void;__luemiQaRemount?:()=>void};
 const ReactionsApplication=lazy(()=>import("./discovery/RealDiscoveryHome")
  .then(module=>({default:module.RealDiscoveryHome})));
+const afterglowOwner=new URLSearchParams(location.search).get("afterglowOwner")==="1"?{
+ name:"Марта",age:28,city:"Краснодар",countryCode:"RU",goal:"communication",
+ about:"Собираю старые книги и новые впечатления.",
+ interests:["кино","фотография"],
+ photos:[901,902,903].map(id=>"/api/v3/discovery/photo/aaaaaaaa-aaaa-4aaa-8aaa-"+String(id).padStart(12,"0"))
+}:undefined;
 function ReactionsQA(){
  const [ready,setReady]=useState(false);
  useEffect(()=>{
@@ -181,7 +188,7 @@ function ReactionsQA(){
  },[]);
  return ready?<main className="luemi-shell" data-theme="dark" data-phase="form">
   <Suspense fallback={null}>
-   <ReactionsApplication draft={draft} publishedProfile={undefined} accountPanel={null} onEdit={()=>{}}/>
+   <ReactionsApplication draft={draft} publishedProfile={afterglowOwner} accountPanel={null} onEdit={()=>{}}/>
   </Suspense>
  </main>:null;
 }
