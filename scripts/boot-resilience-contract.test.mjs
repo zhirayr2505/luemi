@@ -11,9 +11,9 @@ test("Telegram fullscreen bootstrap does not signal readiness before first paint
 });
 test("Telegram SDK is a first-party asset, not a network-critical CDN",()=>{
  const html=read("apps/web/index.html");
- assert.ok(html.includes('<meta name="theme-color" content="#151B25"'));
+ assert.ok(html.includes('<meta name="theme-color" content="#FAF4E9"'));
  assert.ok(html.includes('id="luemi-boot"'));
- assert.ok(html.includes('wordmark_original_raster_alpha_W06.webp'));
+ assert.ok(html.includes('luemi.svg'));
  const sdkTag='<script src="/telegram-web-app.js"></script>';
  const fullscreenTag='<script src="/telegram-early-fullscreen.js"></script>';
  assert.ok(html.includes(sdkTag),"Telegram SDK is served from the first-party origin");
@@ -33,7 +33,7 @@ test("Telegram SDK is a first-party asset, not a network-critical CDN",()=>{
  const fallback=read("apps/web/public/boot-recovery.js");
  assert.ok(fallback.includes('MutationObserver'));
  assert.ok(fallback.includes('luemi:screen-ready'));
- assert.ok(html.includes('welcome-cinematic.webp'));
+ assert.ok(html.includes('afterglow/welcome.webp'));
  assert.ok(html.includes('id="luemi-boot-spinner"'));
  assert.ok(!html.includes('#root:not(:empty)+#luemi-boot'));
  assert.ok(!html.includes('Открываем LUEMI…'));

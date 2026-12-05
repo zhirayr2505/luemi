@@ -7,6 +7,7 @@ import {newDraft,type RegistrationDraft} from "../model";
 import type {PhotoItem} from "../PhotoSorter";
 import "../../styles.css";
 import "../../ui/luemi-v5.css";
+import "../../design/afterglow.css";
 
 function IsolatedRegistrationQA(){
  const [draft,setDraft]=useState<RegistrationDraft>(()=>newDraft());

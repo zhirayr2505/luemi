@@ -33,7 +33,6 @@ import type {OwnerPublicationStatus} from "./registration/real-live-client";
 import {PrivateAccountView} from "./registration/PrivateAccountView";
 import {ProfileRevealEditor} from "./registration/ProfileRevealEditor";
 import "./registration/real-home.css";
-import "./registration/cinematic-welcome.css";
 
 declare global {
   interface Window {
@@ -69,7 +68,7 @@ declare global {
 }
 
 type AuthState = "connecting" | "outside-telegram" | "authorized" | "needs-bot" | "needs-invite" | "test-full" | "pending-deletion" | "error";
-const logoSrc = "/assets/brand/wordmark_original_raster_alpha_W06.webp";
+const logoSrc = "/assets/afterglow/luemi.svg";
 // Closed beta may never enter the synthetic Discovery deck.
 const realOnly=import.meta.env.VITE_LUEMI_REAL_ONLY==="1";
 const instantPublicationUi=import.meta.env.VITE_LUEMI_INSTANT_PUBLICATION_UI==="1";
@@ -234,7 +233,7 @@ export function App() {
   const discoveryBackRef=useRef<()=>void>(()=>{});
   const realHomeBackRef=useRef<()=>void>(()=>{});
   const v2BackRef=useRef<()=>void>(()=>{});
-  const activeTheme="dark";
+  const activeTheme="light";
   const patch = useCallback((change:Partial<RegistrationDraft>)=>{
     persistEnabled.current=true;
     setStorageState("dirty");
@@ -315,7 +314,7 @@ export function App() {
       else ready();
     };
     image.onerror=ready; // Missing media must not permanently lock registration.
-    image.src="/assets/registration/welcome-cinematic.webp";
+    image.src="/assets/afterglow/welcome.webp";
     return()=>{active=false;image.onload=null;image.onerror=null;};
   },[]);
   useEffect(()=>{
@@ -331,12 +330,7 @@ export function App() {
   useEffect(()=>{
     const webApp=window.Telegram?.WebApp;
     try{
-      // Telegram's system chrome and HTML theme-color must share the exact
-      // Badoo Purple semantic tokens with the rendered CSS (no stale theme hex).
-      const styles=getComputedStyle(document.documentElement);
-      const background=auth==="authorized"&&!realHome&&phase==="form"?
-        (styles.getPropertyValue("--luemi-bg-deep").trim()||"#160A2B"):
-        (styles.getPropertyValue("--luemi-bg").trim()||"#1E0F38");
+      const background="#FAF4E9";
       document.querySelector('meta[name="theme-color"]')?.setAttribute("content",background);
       webApp?.setHeaderColor?.(background);
       webApp?.setBackgroundColor?.(background);
@@ -1412,12 +1406,18 @@ export function App() {
       ))&&<BootReadySignal/>}
     <div className="milky-mist" aria-hidden="true"/>
     {demoOpen&&auth==="authorized"&&!realFeedPilot.enabled&&!realOnly?<Suspense fallback={null}><DiscoveryApp draft={draft} photos={readyPhotos} onExit={exitDemo} registerBack={registerDiscoveryBack}/></Suspense>:null}
-    {!demoOpen&&(auth!=="authorized"||phase==="welcome"?<section className={"entry-state cinematic-entry"+(heroSceneReady?" visually-ready":"")+(heroViewportReady?" hero-viewport-ready":"")+(heroImageReady?" hero-image-ready":"")} aria-live="polite">
+    {!demoOpen&&(auth!=="authorized"||phase==="welcome"?<section className={"entry-state afterglow-entry"+(heroSceneReady?" visually-ready":"")+(heroViewportReady?" hero-viewport-ready":"")+(heroImageReady?" hero-image-ready":"")} aria-live="polite">
       <div className="intro-mark">
-        <img src={logoSrc} alt="luemi" className="intro-logo"/>
+        <img src={logoSrc} alt="LUEMI" className="intro-logo"/>
+        <span className="afterglow-age" aria-label="Только для совершеннолетних">18+</span>
       </div>
-      <h1 className={registrationStarted?"intro-returning-title":undefined}>Больше, чем знакомства</h1>
-      <p className="intro-subtitle">Реальные люди. Настоящие эмоции.<br/>Ближе, чем кажется.</p>
+      <figure className="afterglow-cover" aria-hidden="true">
+        <img src="/assets/afterglow/welcome.webp" alt="" fetchPriority="high"/>
+        <figcaption><span>LUEMI</span><span>01 / ПЕРВАЯ ВСТРЕЧА</span></figcaption>
+      </figure>
+      <div className="afterglow-intro-copy">
+      <h1 className={registrationStarted?"intro-returning-title":undefined}>Всё начинается<br/>с <em>«привет».</em></h1>
+      <p className="intro-subtitle">Новые люди. Настоящие встречи.</p>
       {auth==="outside-telegram"&&<p>Открой LUEMI через <a href="https://t.me/LuemiAppBot">@LuemiAppBot</a> внутри Telegram.</p>}
       {auth==="needs-bot"&&<><p>{realOnly?"Сервер авторизации пока недоступен. Повтори вход позже.":"Тестовый сервер готов, но авторизация пока отключена."}</p>
         {realOnly&&<button className="primary-action" type="button" onClick={()=>{setAuth("connecting");setConnectAttempt(v=>v+1);}}>Повторить вход</button>}</>}
@@ -1441,6 +1441,7 @@ export function App() {
             {registrationStarted?"Продолжить регистрацию":"Зарегистрироваться"} <ArrowRight size={21} strokeWidth={1.9} aria-hidden="true"/>
           </button>}
       </div>}
+      </div>
     </section>:<section className={"onboarding-screen"+(step===8?" registration-static-screen":"")}>
       <div className="onboard-brand" aria-label="LUEMI и прогресс регистрации">
         <div className="onboard-brand-row">

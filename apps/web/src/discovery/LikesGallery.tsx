@@ -164,7 +164,7 @@ export function LikesGallery({active,qaAllowed,queue,onPerson,onDemoPerson,onCha
  return <section className="likes-gallery" aria-label="Симпатии">
   <header className="likes-gallery-chrome">
    <div className="likes-gallery-brand">
-    <img src="/assets/brand/wordmark_original_raster_alpha_W06.webp" alt="LUEMI" width="88" height="30"
+    <img src="/assets/afterglow/luemi.svg" alt="LUEMI" width="88" height="30"
      decoding="async" fetchPriority="high"/>
    </div>
    <div className="likes-gallery-head">

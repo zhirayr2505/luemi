@@ -63,6 +63,10 @@ export function RealNearby({draft,people,onPerson,saved,onSave,onMore,hasMore,mo
  const countWord=filtered.length%100>=11&&filtered.length%100<=14?"анкет":filtered.length%10===1?"анкета":filtered.length%10>=2&&filtered.length%10<=4?"анкеты":"анкет";
  return <section className="nb-root" aria-label="Рядом · опубликованные анкеты">
   <div className="nb-scroll" onScroll={e=>onScrollTop?.(e.currentTarget.scrollTop)}>
+   <header className="afterglow-editorial-head">
+    <span>02 / ГЕОГРАФИЯ</span><h2>Начни <em>рядом.</em></h2>
+    <p>Выбери, где искать знакомства.</p>
+   </header>
    <button className="nb-location" type="button" onClick={()=>setSettings(s=>!s)}
     aria-expanded={settings} aria-label={"Настройки географического поиска: "+heading}>
     <span className="nb-location-icon">{scope==="world"?<Globe2 size={23}/>:<MapPin size={23}/>}</span>
@@ -80,7 +84,7 @@ export function RealNearby({draft,people,onPerson,saved,onSave,onMore,hasMore,mo
     <div><h2>{scope==="world"?"Люди со всего мира":scope==="country"?
      "Люди из выбранной страны":"Люди из выбранного города"}</h2>
      <p>{explanation}</p></div>
-    <span className="nb-count">{filtered.length} {countWord}</span>
+    {filtered.length>0&&<span className="nb-count">{filtered.length} {countWord}</span>}
    </div>
    {!hasArea?<div className="nb-empty"><MapPin size={29}/>
     <h3>Выбери место поиска</h3>

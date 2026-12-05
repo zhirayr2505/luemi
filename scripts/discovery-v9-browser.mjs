@@ -48,7 +48,7 @@ try {
  await screenshot("feed-loading-393");
  await page.getByText("Пока нет анкет",{exact:true}).waitFor({timeout:10000});
 
- await tabs.getByRole("tab",{name:"Для тебя"}).tap();
+ await tabs.getByRole("tab",{name:"Для вас"}).tap();
  await page.locator(".fy-real").waitFor();
  const fy=page.locator(".fy-real");
  await fy.locator(".fy-empty-primary").waitFor();
@@ -62,10 +62,10 @@ try {
   "No hard rectangular bars behind headings");
  await screenshot("for-you-empty-393");
 
- await tabs.getByRole("tab",{name:"Мир"}).tap();
+ await tabs.getByRole("tab",{name:"Рядом"}).tap();
  const world=page.locator(".nb-root");
  await world.locator(".nb-empty").waitFor();
- assert.equal((await world.locator(".nb-count").innerText()).trim(),"0 анкет");
+ assert.equal(await world.locator(".nb-count").count(),0,"Do not show a count pill on empty results");
  const emptyBox=await rect(world.locator(".nb-empty"));
  assert(emptyBox.height<270,"World empty state must be compact: "+JSON.stringify(emptyBox));
  assert.equal(await world.locator(".nb-footer").count(),0,

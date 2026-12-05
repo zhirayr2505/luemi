@@ -119,10 +119,10 @@ assert.match(app,/setJourney\("publishing"\)/,
  "Publication curtain must begin before saving photos on server");
 assert.doesNotMatch(form,/id:"face-consent"|id:"liveness"|stage\.id==="main-photo"/,
  "No intermediate biometric or duplicate main-photo screens interrupt signup");
-assert.match(form,/wordmark_original_raster_alpha_W06\.webp/,
+assert.match(form,/luemi\.svg/,
  "The header uses the actual LUEMI mark, not a text approximation");
-assert.match(runtime,/\.v2-header-logo\{[^}]*filter:brightness\(0\) invert\(1\)/s,
- "The same genuine LUEMI logo must be white on all seven registration screens");
+const afterglow=readFileSync("apps/web/src/design/afterglow.css","utf8");
+assert.match(afterglow,/\.v2-header-logo\{[^}]*filter:none/s,"Welcome and all registration steps retain the original brand colors");
 assert.doesNotMatch(form,/<OptionalProfileDetails|stage\.id==="personality"/,
  "Optional data are edited after registration");
 assert.doesNotMatch(form,/v2-footer-optional|v2-stage-transition/,
@@ -151,8 +151,9 @@ assert.doesNotMatch(app,/setWelcomeExiting\(true\)|transitionTimer\.current=wind
  "Older WebViews enter the form without a timed blank frame between two animations");
 assert.doesNotMatch(form,/className="v2-count"/,
  "The decorative step counter must not compete with the progress line");
-assert.match(form,/className="v2-progress-fill" style=\{\{transform:`scaleX/,
- "The single progress line fills smoothly");
+assert.match(form,/stages\.map[\s\S]*className="afterglow-step-dot"/,
+ "Progress segments track every real stage");
+assert.match(afterglow,/transition:background \.22s/,"Progress segments transition smoothly");
 assert.doesNotMatch(app,/registration-load-card|Открываем регистрацию/,
  "Entering registration must not flash a branded loader");
 assert.match(form,/aria-valuemax=\{stages\.length\}/,
@@ -230,8 +231,8 @@ assert.match(geo,/className="geo-liquid-scopes"/,
  "Search scope is a keyboard-safe segmented control instead of a dropdown");
 assert.doesNotMatch(geo,/scopeOpen|setScopeOpen|scope-popover-anchor/,
  "The retired scope dropdown and its state must not be mounted");
-assert.match(app,/className="intro-subtitle">Реальные люди\. Настоящие эмоции/,
- "Welcome screen needs the cinematic supporting line");
+assert.match(app,/className="intro-subtitle">Новые люди\. Настоящие встречи/,
+ "Welcome screen needs the new supporting line");
 assert.match(app,/webApp\?\.setBottomBarColor\?\.\(background\)/,
  "Android system navigation area must match the active registration background");
 assert.doesNotMatch(runtime,/(?:^|\n)\s*(?:input|\.glass-control|\.scope-options)\s*\{/,

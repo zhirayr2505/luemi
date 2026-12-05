@@ -1,7 +1,7 @@
 import {lazy,Suspense,useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from "react";
 import type {ReactNode} from "react";
 import type {CSSProperties} from "react";
-import {ChevronDown,CircleAlert,Heart,Images,UserRound,RefreshCw,Flag as FlagIcon,ShieldBan} from "lucide-react";
+import {CircleAlert,Heart,Images,UserRound,RefreshCw,Flag as FlagIcon,ShieldBan} from "lucide-react";
 import type {RegistrationDraft,SearchScope} from "../registration/model";
 import type {DemoKind,DemoPerson} from "./model";
 import {fromDemoPerson,type ProfileMasterData} from "./ProfileModel";
@@ -30,7 +30,7 @@ import {RealChats} from "../chats/RealChats";
 import {createChatTransport} from "../chats/chat-transport";
 import {demoGalleryReaction,LikesGallery} from "./LikesGallery";
 import {LuemiAvatar,LuemiBottomNavigation,LuemiEmptyState} from "../ui/LuemiV5";
-import {NavigationDiscover,NavigationLikes,NavigationChats,NavigationProfile} from "../ui/navigation-icons";
+import {AfterglowBrowse,AfterglowHeart,AfterglowChats,AfterglowPerson,AfterglowTabIcon,AfterglowTune} from "../design/Afterglow";
 import {useNavigationCounts} from "./use-navigation-counts";
 import {geoCsrf} from "../auth/session-adapter";
 import {getPublishedFeed,getPublishedProfile,openNewMatch,likePublishedUser,blockPublishedUser,reportPublishedUser,updateDiscoverySearchScope,realMatchPilot,type PublishedFeedPage,type LikesGalleryEntry,type NewMatch} from "../registration/real-live-client";
@@ -52,12 +52,12 @@ import "./real-discovery-v10-modals.css";
 
 const DemoChatSurface=lazy(()=>import("../chats/DemoChatSurface"));
 const navigationItems=[
- {id:"discover",label:"Знакомства",icon:NavigationDiscover},
- {id:"likes",label:"Симпатии",icon:NavigationLikes,countLabel:"Входящие симпатии"},
- {id:"chats",label:"Чаты",icon:NavigationChats,countLabel:"Непрочитанные сообщения"},
- {id:"profile",label:"Профиль",icon:NavigationProfile}
+ {id:"discover",label:"Знакомства",icon:AfterglowBrowse},
+ {id:"likes",label:"Симпатии",icon:AfterglowHeart,countLabel:"Входящие симпатии"},
+ {id:"chats",label:"Чаты",icon:AfterglowChats,countLabel:"Непрочитанные сообщения"},
+ {id:"profile",label:"Профиль",icon:AfterglowPerson}
 ] as const;
-const tabs=[["feed","Лента"],["for-you","Для тебя"],["nearby","Мир"]] as const;
+const tabs=[["feed","Лента"],["for-you","Для вас"],["nearby","Рядом"]] as const;
 type MainTab=typeof navigationItems[number]["id"];
 type BrowseTab=typeof tabs[number][0];
 const androidWebView=typeof navigator!=="undefined"&&/Android/i.test(navigator.userAgent);
@@ -921,7 +921,7 @@ export function RealDiscoveryHome({draft,publishedProfile,ownerPhotoPreview=EMPT
  },[canNavigateBack,invokeBack,registerBack]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==="Escape")backRef.current();};
   window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);},[]);
- return <section className="discovery-app real-discovery-home"
+ return <section className="discovery-app real-discovery-home afterglow-discovery"
   data-feed-visible={mainTab==="discover"?"true":"false"} data-browse-page={browse} data-profile-renderer={androidWebView?"android":"standard"} data-profile-mode={mainTab==="profile"||!!person||!!demoVisitor?"true":"false"}
   data-main-tab={mainTab} data-chat-thread={chatThreadOpen?"true":"false"}>
   <div className="discovery-ambient" aria-hidden="true"/>
@@ -930,7 +930,12 @@ export function RealDiscoveryHome({draft,publishedProfile,ownerPhotoPreview=EMPT
    <div className="discovery-photo-ambient-next"/>
    <div className="discovery-photo-ambient-tint"/>
   </div>
-  {mainTab==="discover"&&<GlobalHeader ref={header} mode="browse"/>}
+  {mainTab==="discover"&&<>
+   <GlobalHeader ref={header} mode="browse"/>
+   <div className="afterglow-browse-header"><span>Знакомства</span>
+    <button type="button" onClick={()=>setFilterOpen(true)} aria-label="Фильтры знакомств"><AfterglowTune/></button>
+   </div>
+  </>}
   <div className="discovery-main-panels">
    <section className="discovery-panel discovery-browse-panel" hidden={mainTab!=="discover"}>
     <div className="discovery-top-tabs" ref={topTabsSurface} role="tablist" aria-label="Разделы знакомств"
@@ -944,8 +949,8 @@ export function RealDiscoveryHome({draft,publishedProfile,ownerPhotoPreview=EMPT
      onLostPointerCapture={e=>{if(e.pointerType!=="touch")up(e,true);}}>
      {tabs.map(([id,label],i)=><button key={id} type="button" role="tab" className={browse===id?"active":""}
       aria-selected={browse===id} tabIndex={browse===id?0:-1}
-      onClick={()=>{if(performance.now()<clickBlockUntil.current)return;if(id==="feed"&&browse==="feed")setFilterOpen(true);else requestBrowseTab(i);}}>
-      {label}{id==="feed"&&<ChevronDown aria-hidden="true"/>}</button>)}
+      onClick={()=>{if(performance.now()<clickBlockUntil.current)return;requestBrowseTab(i);}}>
+      <AfterglowTabIcon id={id}/><span>{label}</span></button>)}
      <span className="discovery-tab-underline" ref={underline} aria-hidden="true"
       style={{"--luemi-tab-offset":index*100+"%"} as CSSProperties}/>
     </div>

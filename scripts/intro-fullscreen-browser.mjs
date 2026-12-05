@@ -33,37 +33,32 @@ try{
  await page.route("**/api/auth/telegram",route=>
   route.fulfill({status:200,contentType:"application/json",body:'{"user":{"firstName":"LUEMI","id":"qa"}}'}));
  await page.goto("http://127.0.0.1:5173/",{waitUntil:"domcontentloaded"});
- const intro=page.locator(".entry-state.cinematic-entry");
- await intro.waitFor();
+ const intro=page.locator(".entry-state.afterglow-entry");
+ const cover=intro.locator(".afterglow-cover");
+ await intro.waitFor({state:"attached"});
  assert.deepEqual(await page.evaluate(()=>window.__earlyFullscreenProbe),{rootExists:false,called:true},
   "fullscreen is requested in the HTML head before the React app/root is mounted");
  assert.equal(await intro.evaluate(el=>el.classList.contains("hero-viewport-ready")),false,
-  "the poster remains hidden while fullscreen geometry is still provisional");
- assert.equal(await intro.evaluate(el=>getComputedStyle(el,"::before").opacity),"0",
-  "no cinematic photo must show in the temporary Telegram viewport");
- assert.equal(await intro.evaluate(el=>getComputedStyle(el,"::before").animationName),"none",
-  "remove scale/zoom animation that makes the girl visibly jump");
+  "the interactive welcome waits for final Telegram geometry");
+ assert.equal(await cover.evaluate(el=>getComputedStyle(el).visibility),"hidden",
+  "interactive cover is hidden while the temporary viewport is settling");
  await page.setViewportSize({width:412,height:915});
- assert.equal(await intro.evaluate(el=>getComputedStyle(el,"::before").opacity),"0",
-  "the resizing temporary viewport must not repaint the girl");
+ assert.equal(await cover.evaluate(el=>getComputedStyle(el).visibility),"hidden",
+  "resizing the temporary viewport must not reveal the cover early");
  await page.evaluate(()=>{
   window.Telegram.WebApp.isFullscreen=true;
   for(const handler of window.__tgListeners.fullscreenChanged??[])handler();
  });
- await page.waitForFunction(()=>{
-  const el=document.querySelector(".entry-state.cinematic-entry");
-  return el?.classList.contains("hero-viewport-ready")&&
-   Number(getComputedStyle(el,"::before").opacity)>=.99;
- },null,{timeout:4000});
+ await cover.waitFor({state:"visible",timeout:4000});
+ await cover.locator("img").evaluate(img=>img.decode());
  const result=await intro.evaluate(el=>({
   height:el.getBoundingClientRect().height,
-  imageAnimation:getComputedStyle(el,"::before").animationName,
-  imageOpacity:Number(getComputedStyle(el,"::before").opacity)
+  ready:el.classList.contains("hero-viewport-ready"),
+  cover:el.querySelector(".afterglow-cover").getBoundingClientRect().height
  }));
  assert.ok(Math.abs(result.height-915)<=3,
-  "first visible hero must match the final fullscreen viewport height");
- assert.equal(result.imageAnimation,"none");
- assert.ok(result.imageOpacity>=.99,"cinematic photo is fully revealed without a resize animation");
+  "first visible welcome must match the final fullscreen viewport height");
+ assert.ok(result.ready&&result.cover>150,"the framed photo fills its intended grid area");
  assert.deepEqual(failures,[],"no uncaught errors during fullscreen handoff");
  console.log("LUEMI INTRO FULLSCREEN QA PASS "+JSON.stringify(result));
 }finally{

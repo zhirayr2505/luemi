@@ -3,7 +3,7 @@ import {chromium} from "playwright";
 const browser=await chromium.launch({headless:true,channel:"chrome",args:["--no-sandbox"]});
 const context=await browser.newContext({viewport:{width:393,height:852}});
 const failures=[];
-const logo="/assets/brand/wordmark_original_raster_alpha_W06.webp";
+const logo="/assets/afterglow/luemi.svg";
 const once=(name)=>console.log("REM04A_STARTUP_BROWSER_PASS "+name);
 async function scenario({name,fontHang=false,logoError=false,auth="success",health="success",retry=false}){
  const p=await context.newPage();p.on("pageerror",e=>failures.push(e.message));
@@ -50,7 +50,7 @@ async function scenario({name,fontHang=false,logoError=false,auth="success",heal
   assert.equal(await p.locator(".intro-cta").count(),0);
  }else{
   await p.locator(".intro-cta").waitFor({timeout:6500});
-  assert.equal(await p.locator(".intro-logo").getAttribute("src"),logo,"original LUEMI brand must remain unchanged");
+  assert.equal(await p.locator(".intro-logo").getAttribute("src"),logo,"welcome uses the Afterglow LUEMI wordmark");
  }
  const elapsed=Date.now()-t;
  const result={name,elapsedMs:elapsed,cta:await p.locator(".intro-cta").count(),authRequests:calls};

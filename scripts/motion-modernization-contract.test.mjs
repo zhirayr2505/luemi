@@ -10,7 +10,7 @@ const [styles,app,sorter,carousel,realChats,chatsCss,moonstone,cinematic,v2Css,s
   read("apps/web/src/chats/RealChats.tsx"),
   read("apps/web/src/chats/chats.css"),
   read("apps/web/src/discovery/moonstone-discovery.css"),
-  read("apps/web/src/registration/cinematic-welcome.css"),
+  read("apps/web/src/design/afterglow.css"),
   read("apps/web/src/registration/v2/runtime.css"),
   read("apps/api/src/rem05b-session.ts")
 ]);
@@ -41,7 +41,7 @@ assert.match(session,/account_pending_deletion/);
 assert.match(session,/existing\.status!=="active"/);
 
 assert.match(styles,/animation:intro-cursor-blink \.8s steps\(2,end\) 3/);
-assert.match(cinematic,/hero-viewport-ready\.hero-image-ready::before\{\s*opacity:1;animation:none;transform:none\}/);
+assert.match(cinematic,/prefers-reduced-motion:reduce[\s\S]*\.afterglow-cover>img[\s\S]*animation:none!important/);
 assert.doesNotMatch(cinematic,/luemi-hero-drift|@keyframes luemi-hero-drift/);
 assert.match(moonstone,/animation:moonstone-super-spectrum 1\.5s ease-out both/);
 assert.match(moonstone,/animation:moonstone-super-tremble \.34s ease-in-out 3 alternate both/);

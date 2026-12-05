@@ -39,9 +39,9 @@ try {
   const html = await home.text();
   assert.ok(html.includes("telegram-web-app.js"), "official Telegram SDK must be present");
   assert.ok(html.includes("LUEMI"));
-  const asset = await fetch(`${origin}/assets/brand/wordmark_original_raster_alpha_W06.webp`);
-  assert.equal(asset.status, 200, "original-wordmark derivative must be served");
-  assert.ok((await asset.arrayBuffer()).byteLength > 1000);
+  const asset = await fetch(`${origin}/assets/afterglow/luemi.svg`);
+  assert.equal(asset.status, 200, "Afterglow wordmark must be served");
+  assert.ok((await asset.arrayBuffer()).byteLength > 200);
   const unauthenticated = await fetch(`${origin}/api/auth/telegram`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
