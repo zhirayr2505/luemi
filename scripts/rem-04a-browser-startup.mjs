@@ -3,7 +3,8 @@ import {chromium} from "playwright";
 const browser=await chromium.launch({headless:true,channel:"chrome",args:["--no-sandbox"]});
 const context=await browser.newContext({viewport:{width:393,height:852}});
 const failures=[];
-const logo="/assets/brand/luemi-daylight.svg";
+const welcomeLogo="/assets/brand/luemi-daylight-inverse.svg";
+const preloadLogo="/assets/brand/luemi-daylight.svg";
 const once=(name)=>console.log("REM04A_STARTUP_BROWSER_PASS "+name);
 async function scenario({name,fontHang=false,logoError=false,auth="success",health="success",retry=false}){
  const p=await context.newPage();p.on("pageerror",e=>failures.push(e.message));
@@ -13,7 +14,13 @@ async function scenario({name,fontHang=false,logoError=false,auth="success",heal
    isVersionAtLeast(){return false;},disableVerticalSwipes(){},setHeaderColor(){},setBackgroundColor(){}}};
   if(fontHang)Object.defineProperty(document.fonts,"ready",{configurable:true,get:()=>new Promise(()=>{})});
  },{fontHang});
- if(logoError)await p.route("**"+logo,route=>route.fulfill({status:404,body:"missing-logo"}));
+ const missingLogos=new Set();
+ if(logoError)for(const path of [welcomeLogo,preloadLogo]){
+  await p.route("**"+path,route=>{
+   missingLogos.add(path);
+   return route.fulfill({status:404,body:"missing-logo"});
+  });
+ }
  if(health==="offline")await p.route("**/api/health/live",route=>route.abort("internetdisconnected"));
  else if(health==="pending")await p.route("**/api/health/live",async()=>await new Promise(()=>{}));
  else await p.route("**/api/health/live",route=>route.fulfill({status:200,contentType:"application/json",body:'{"status":"ok"}'}));
@@ -50,7 +57,8 @@ async function scenario({name,fontHang=false,logoError=false,auth="success",heal
   assert.equal(await p.locator(".intro-cta").count(),0);
  }else{
   await p.locator(".intro-cta").waitFor({timeout:6500});
-  assert.equal(await p.locator(".intro-logo").getAttribute("src"),logo,"original LUEMI brand must remain unchanged");
+  assert.equal(await p.locator(".intro-logo").getAttribute("src"),welcomeLogo,"photo-led welcome uses the inverse LUEMI brand");
+  if(logoError)assert.ok(missingLogos.has(welcomeLogo),"welcome remains usable when its own brand image fails");
  }
  const elapsed=Date.now()-t;
  const result={name,elapsedMs:elapsed,cta:await p.locator(".intro-cta").count(),authRequests:calls};
