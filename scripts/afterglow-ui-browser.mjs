@@ -37,6 +37,9 @@ try{
    if(path==="/api/v3/discovery/feed")return route.fulfill({json:{status:"published_only",profiles,nextCursor:null,searchScope:"radius"}});
    if(path.startsWith("/api/v3/discovery/profile/"))return route.fulfill({json:{profile:profiles.find(p=>p.id===path.split("/").at(-1))}});
    if(path==="/api/v4/matches/incoming/count")return route.fulfill({json:{count:0}});
+   if(path==="/api/v4/matches/incoming")return route.fulfill({json:{likes:[],premium:false,hiddenCount:0}});
+   if(path==="/api/v4/matches/gallery")return route.fulfill({json:{outgoing:[],mutual:[]}});
+
    if(path==="/api/v4/chats")return route.fulfill({json:{conversations:[]}});
    return route.fulfill({json:{}});
   });
@@ -75,6 +78,7 @@ try{
   const nav=page.getByRole("navigation",{name:"Главная навигация LUEMI"});
   await nav.getByRole("button",{name:"Симпатии"}).click();
   await page.getByRole("heading",{name:"Симпатии",exact:true}).waitFor();
+  await page.getByText("Пока нет входящих симпатий",{exact:true}).waitFor();
   await shot("likes");
   await nav.getByRole("button",{name:"Чаты"}).click();
   await page.getByRole("heading",{name:"Чаты",exact:true}).waitFor();

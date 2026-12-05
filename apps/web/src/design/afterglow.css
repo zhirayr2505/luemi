@@ -195,3 +195,7 @@
 .discovery-app.real-discovery-home.afterglow-discovery .owner-profile-sheet :is(.owner-profile-quote-art,.owner-profile-moonrise){display:none}
 .discovery-app.real-discovery-home.afterglow-discovery .owner-profile-sheet .owner-profile-quote-mark{color:var(--ag-cherry)}
 .discovery-app.real-discovery-home.afterglow-discovery .owner-profile-brand{background:var(--ag-paper);border-radius:8px 2px 8px 2px;padding-inline:5px}
+.discovery-app.real-discovery-home.afterglow-discovery .likes-gallery-tools button{color:var(--ag-cherry)}
+.discovery-app.real-discovery-home.afterglow-discovery .owner-profile-sheet .owner-profile-basics>li{color:var(--ag-muted)}
+.discovery-app.real-discovery-home.afterglow-discovery .owner-profile-sheet .owner-profile-interests .chip{color:var(--ag-cherry-deep);background:var(--ag-tint);border-color:var(--ag-line)}
+.discovery-app.real-discovery-home.afterglow-discovery .owner-profile-sheet .owner-profile-interests .chip svg{color:var(--ag-cherry-deep)}
